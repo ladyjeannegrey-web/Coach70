@@ -1,19 +1,23 @@
-# Coach 70 · Biohacking OS v3
+# Coach 70 · Biohacking OS v4
 
-Version locale, sans API payante.
+Version locale, sans API payante. Cette version conserve le stockage v3 et ajoute un espace de graphiques calculés sur les données réellement saisies.
 
-## Mise à jour
+## Nouveautés v4
+- Graphique d’évolution du poids avec ligne d’objectif.
+- Histogramme des calories par jour renseigné.
+- Moyennes quotidiennes des protéines, glucides et lipides.
+- Histogramme d’hydratation.
+- Périodes sélectionnables : 7, 30, 90 et 365 jours.
+- Aucun jeu de données fictif : les graphiques affichent un message lorsqu’il n’y a pas de données.
+- Conservation de la clé de stockage v3 : les données locales ne sont pas réinitialisées.
+
+## Mise à jour GitHub Pages
 1. Décompresser l’archive.
-2. Remplacer les fichiers à la racine du dépôt GitHub Coach70 (index.html, sw.js, manifest.webmanifest, icon.svg, README.md).
-3. Commit sur main et attendre GitHub Pages.
-4. Fermer puis rouvrir l’application ; si l’ancienne interface persiste, recharger le site dans Chrome.
-
-## Nouveautés
-- Identité visuelle Biohacking OS.
-- Coach proactif local fondé sur les repas, l’hydratation et les pesées enregistrées.
-- Rappels intelligents facultatifs : rappel repas si aucun repas n’est saisi après midi ; rappel hydratation si moins de 500 ml sont notés après 16 h.
-- Migration automatique des données v1/v2 vers v3 ; données conservées localement.
-- Aucun appel API, aucun coût IA.
+2. Dans le dépôt GitHub `Coach70`, remplacer à la racine les cinq fichiers : `index.html`, `sw.js`, `manifest.webmanifest`, `icon.svg`, `README.md`.
+3. Commit sur `main` et attendre le déploiement GitHub Pages.
+4. Fermer puis rouvrir Coach 70. Si l’ancienne version reste affichée, recharger le site dans Chrome.
 
 ## Limites
-Le coach est un moteur de règles local, pas un modèle conversationnel. Les notifications nécessitent l’autorisation du navigateur et sont opportunistes : elles sont vérifiées lorsque l’application est ouverte ou active ; Android/Chrome peut suspendre l’application en arrière-plan. Pas de garantie de notification si l’application est complètement fermée.
+- Les graphiques utilisent uniquement les données déjà consignées dans Coach 70.
+- Activité, sommeil et fréquence cardiaque seront ajoutés dans une évolution suivante ; la PWA ne peut pas lire directement Health Connect/Samsung Health.
+- Pas de connexion API, pas de coût mensuel.
