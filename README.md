@@ -1,3 +1,3 @@
-NEXUS v5.6.5
+NEXUS v5.7.0 — Coach local amélioré
 
-Interface compacte et repliable pour les aliments fréquents. Les données locales et les clés de stockage sont conservées.
+Remplacer les fichiers de la racine du dépôt GitHub Pages par le contenu de cette archive. Les données locales sont conservées : la clé nexus_data_v5 ne change pas.
