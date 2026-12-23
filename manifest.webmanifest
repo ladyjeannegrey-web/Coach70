@@ -1,7 +1,7 @@
 {
   "name": "Coach 70",
   "short_name": "Coach 70",
-  "description": "Suivi alimentaire et progression personnelle",
+  "description": "Suivi nutritionnel, recettes et coaching personnel",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#0b0f16",

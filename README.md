@@ -1,21 +1,23 @@
-# Coach 70 — prototype Android installable (PWA)
+# Coach 70 v2
 
-Cette première version est une application web progressive (PWA), pensée pour être installée sur Android depuis Chrome.
+PWA en français, stockage local sur l'appareil.
 
-## Installation sur Android
-1. Héberger le contenu de ce dossier sur une adresse HTTPS (par exemple GitHub Pages ou un hébergement web).
-2. Ouvrir cette adresse dans Chrome sur Android.
-3. Menu ⋮ → **Installer l'application** ou **Ajouter à l'écran d'accueil**.
+## Mise à jour GitHub Pages
+1. Décompresser l'archive.
+2. Dans le dépôt GitHub Coach70, remplacer les fichiers existants par les nouveaux fichiers à la racine.
+3. Commit les changements sur `main`.
+4. Attendre la publication GitHub Pages, puis recharger le site.
 
-Le service worker permet ensuite une utilisation hors ligne après le premier chargement.
+## Fonctionnalités v2
+- Conservation et migration automatique des données `coach70_data_v1` vers `coach70_data_v2`.
+- Scanner de codes-barres via BarcodeDetector si disponible, avec saisie manuelle de secours.
+- Recherche produit via l'API Open Food Facts (connexion internet nécessaire).
+- Bibliothèque locale de recettes et ajout au journal.
+- Bilan nutritionnel local et préparation d'un prompt à copier dans ChatGPT.
+- Données conservées dans le stockage local du navigateur ; exporter régulièrement une sauvegarde JSON.
 
-## Données
-- Les entrées sont stockées localement dans le navigateur de l'appareil.
-- Elles ne sont pas synchronisées avec ChatGPT ou un autre appareil.
-- Utiliser **Profil → Exporter mes données** pour créer une sauvegarde JSON.
-- Importer cette sauvegarde depuis le même écran sur un autre appareil.
-
-## Limites de cette version
-- Prototype sans compte ni synchronisation cloud.
-- Saisie alimentaire manuelle : pas encore de base de données nutritionnelle ni de scan code-barres.
-- Pas de prescription de calories ni de programme sportif. Ces objectifs restent à définir avec le coaching et selon les consignes médicales.
+## Limites importantes
+- Le support de BarcodeDetector dépend du navigateur et de l'appareil. La saisie du code reste disponible.
+- Les informations Open Food Facts peuvent être absentes ou erronées : vérifier l'emballage et les portions.
+- Le coach intégré actuel est un bilan local et un assistant de préparation de demande, pas une connexion directe à un modèle IA. Une connexion IA réelle nécessite un serveur sécurisé pour protéger les clés API. Aucun secret API ne doit être placé dans le code public du dépôt.
+- Les recettes locales et leurs valeurs nutritionnelles sont des estimations par portion.
