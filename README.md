@@ -1,7 +1,10 @@
-NEXUS v5.7.2 — Chat IA Cloudflare — correction du déclenchement
+# NEXUS v5.7.5 — correctif chat Cloudflare
 
-Cette version reprend NEXUS v5.7.1 et corrige le déclenchement du chat : le bouton utilise maintenant un écouteur JavaScript explicite, le clic affiche immédiatement un état d’envoi, et Ctrl+Entrée permet également d’envoyer. En cas d’échec réseau, le texte reste dans le champ pour permettre un nouvel essai.
+Cette archive remplace les fichiers statiques de la PWA NEXUS.
+- Le stockage local et sa clé ne sont pas modifiés.
+- Le chat Cloudflare conserve le format POST JSON `{ messages: [{ role, content }] }`.
+- Le bouton d'envoi est relié par un écouteur explicite, sans dépendre d'un `onclick` HTML.
+- Entrée envoie le message ; Maj+Entrée insère une nouvelle ligne.
+- Le cache du service worker est incrémenté en `nexus-v5-7-5`.
 
-Le chat envoie `{ messages: [...] }` en POST JSON au Worker `https://nexus-ai.lady-jeanne-grey.workers.dev/` et attend `{ reply: "..." }`. Cette mise à jour ne modifie pas la clé de stockage nutritionnel `nexus_data_v5` et ne demande aucune suppression de données.
-
-Déploiement : remplacer les fichiers à la racine du dépôt GitHub Pages par ceux de cette archive. Ne pas effacer les données du navigateur. Le Worker Cloudflare reste séparé et n’est pas modifié par cette archive. Si le clic affiche « envoi vers Cloudflare » mais qu’aucune réponse ne revient, il faudra alors vérifier la prise en charge CORS/OPTIONS dans le Worker.
+Déploiement : remplacer les fichiers à la racine du dépôt GitHub Pages par ceux de cette archive. Ne pas effacer les données du navigateur.
