@@ -1,5 +1,3 @@
-NEXUS v5.6.4
+NEXUS v5.6.5
 
-Mise à jour : ajout du rapport quotidien détaillé exportable (partage Android/ChatGPT et téléchargement texte).
-
-Déploiement : remplacer les 7 fichiers à la racine du dépôt GitHub Pages. Ne pas supprimer les données du navigateur et ne pas changer la clé de stockage locale.
+Interface compacte et repliable pour les aliments fréquents. Les données locales et les clés de stockage sont conservées.
