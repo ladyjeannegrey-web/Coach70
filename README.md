@@ -1,32 +1,19 @@
-# NEXUS Biohacking OS — v5.3.1
+# NEXUS Biohacking OS — v5.5.1
 
-PWA à publier à la racine du dépôt GitHub Pages.
+## Inclus
+- Journal nutritionnel, profil, poids, hydratation et statistiques conservés.
+- Recherche alimentaire Open Food Facts, scanner et saisie manuelle.
+- Aliments fréquents et ajout rapide.
+- Carnet de recettes gourmandes illustrées, disponible hors ligne.
+- Découverte de recettes du monde via TheMealDB : recherche par nom ou ingrédient, filtres cuisine/catégorie, fiches et traduction automatique EN→FR.
 
-## Nouveautés v5.3.1
-- Les valeurs nutritionnelles issues d'Open Food Facts sont enregistrées comme valeurs de référence pour 100 g/ml. Modifier la quantité recalcule automatiquement calories, protéines, glucides et lipides.
-- Suppression du catalogue local « Base alimentaire » : la recherche communautaire, le scanner et la saisie manuelle restent disponibles.
-- La section « Aliments fréquents » apprend des aliments déjà enregistrés et permet de les réutiliser rapidement.
-- Les aliments réutilisés conservent leur référence nutritionnelle lorsque celle-ci est connue. Les anciennes entrées restent compatibles.
+## Publication GitHub Pages
+1. Décompresser l'archive.
+2. Envoyer **tous** les fichiers et le dossier `recipe-images` à la racine du dépôt GitHub Pages, en remplaçant les fichiers existants.
+3. Vérifier que `index.html` et `sw.js` sont bien remplacés et que `recipe-images/` est téléversé.
+4. Commit changes puis attendre GitHub Pages.
 
-## Mise à jour
-Remplacer les 7 fichiers à la racine du dépôt GitHub Pages. Ne pas effacer les données du navigateur. Le service worker est versionné pour charger la nouvelle interface.
-
-Les données restent stockées localement sur chaque appareil. Les fiches communautaires doivent être vérifiées avec l'étiquette du produit.
-
-
-Nouveauté v5.3.1 : ajout rapide d’un aliment déjà enregistré depuis les aliments fréquents ou directement depuis le journal du jour. Chaque ajout crée une nouvelle entrée distincte en conservant la portion et les valeurs nutritionnelles précédentes.
-
-
-## v5.4.0 — Recettes enrichies
-- Fiches recettes illustrées avec photos locales consultables hors ligne.
-- Quantités précises, assaisonnements, étapes détaillées et astuces cuisine.
-- Huit recettes revues pour éviter les préparations fades.
+Les données personnelles restent stockées localement dans le navigateur. Ne pas effacer les données du site. La recherche et la traduction externes nécessitent Internet. Les traductions automatiques sont à relire et les macros des recettes externes ne sont pas inventés.
 
 
-## NEXUS v5.5.0 – Recipe Discovery
-- Bibliothèque locale de recettes conservée hors ligne.
-- Recherche externe TheMealDB par nom, ingrédient principal, cuisine et catégorie.
-- Fiches avec photos, ingrédients, mesures et instructions.
-- Traduction automatique EN→FR via MyMemory, mise en cache localement ; la traduction doit être relue.
-- Les macros des recettes externes ne sont pas inventés : ils restent non renseignés.
-- La recherche externe nécessite une connexion. TheMealDB fournit une clé de test gratuite pour développement et projets personnels ; vérifier ses conditions avant diffusion publique à grande échelle.
+Les photos des recettes sont intégrées directement dans index.html : aucun dossier recipe-images séparé à téléverser.
