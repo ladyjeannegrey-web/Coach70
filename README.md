@@ -1,20 +1,14 @@
-# NEXUS — Biohacking OS (GitHub Pages)
+# NEXUS Biohacking OS — v5.2.3
 
-Version 5.2 · PWA locale-first · sans abonnement
+PWA à publier à la racine du dépôt GitHub Pages.
 
-## Déploiement
-Téléverser à la racine du dépôt GitHub Pages : `index.html`, `manifest.webmanifest`, `sw.js`, `icon.svg`, `icon-192.png`, `icon-512.png`.
+## Mise à jour
+Remplacer les fichiers du dépôt par ceux de cette archive, puis attendre le déploiement GitHub Pages. Le cache du service worker est versionné pour charger la nouvelle interface.
 
-## Données alimentaires
-- Petit catalogue local intégré : disponible hors connexion, valeurs indicatives par 100 g.
-- Open Food Facts : recherche de produits de marque et lecture de codes-barres en ligne. Les données sont collaboratives et doivent être vérifiées sur l'emballage. Attribution Open Food Facts ; données sous licences ODbL/DbCL.
-- USDA FoodData Central : données CC0, mais le jeu complet n'est pas embarqué dans cette version. Une intégration hors ligne nécessite de préparer et d'ajouter un jeu de données adapté.
-- NUBEL : réutilisation dans une application soumise à licence ; aucune donnée NUBEL n'est embarquée.
+## Icône personnalisée
+Les icônes Android 192×192 et 512×512 reprennent l’image fournie pour NEXUS.
 
-## Confidentialité et stockage
-Les profils, journaux, favoris et historiques sont stockés dans le navigateur/appareil via localStorage. Il n'y a pas de compte ni de synchronisation entre appareils. Exporter régulièrement une sauvegarde JSON.
+## Recherche alimentaire
+La recherche Open Food Facts utilise le point d’accès de recherche texte historique `/cgi/search.pl`, documenté par Open Food Facts, sans définir l’en-tête `User-Agent` depuis le navigateur. Un second domaine est essayé en secours. Les aliments génériques « café noir », « espresso » et « café filtre » sont également disponibles dans le catalogue local hors ligne.
 
-## Sources
-- Open Food Facts API v3 : https://openfoodfacts.github.io/openfoodfacts-server/api/
-- USDA FoodData Central : https://fdc.nal.usda.gov/download-datasets/ (CC0)
-- NUBEL : https://www.nubel.be/foodtable/?lang=fr
+Les données restent stockées localement sur chaque appareil. Les fiches communautaires doivent être vérifiées avec l’étiquette du produit.
