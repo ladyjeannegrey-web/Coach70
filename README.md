@@ -1,23 +1,19 @@
-# Coach 70 v2
+# Coach 70 · Biohacking OS v3
 
-PWA en français, stockage local sur l'appareil.
+Version locale, sans API payante.
 
-## Mise à jour GitHub Pages
-1. Décompresser l'archive.
-2. Dans le dépôt GitHub Coach70, remplacer les fichiers existants par les nouveaux fichiers à la racine.
-3. Commit les changements sur `main`.
-4. Attendre la publication GitHub Pages, puis recharger le site.
+## Mise à jour
+1. Décompresser l’archive.
+2. Remplacer les fichiers à la racine du dépôt GitHub Coach70 (index.html, sw.js, manifest.webmanifest, icon.svg, README.md).
+3. Commit sur main et attendre GitHub Pages.
+4. Fermer puis rouvrir l’application ; si l’ancienne interface persiste, recharger le site dans Chrome.
 
-## Fonctionnalités v2
-- Conservation et migration automatique des données `coach70_data_v1` vers `coach70_data_v2`.
-- Scanner de codes-barres via BarcodeDetector si disponible, avec saisie manuelle de secours.
-- Recherche produit via l'API Open Food Facts (connexion internet nécessaire).
-- Bibliothèque locale de recettes et ajout au journal.
-- Bilan nutritionnel local et préparation d'un prompt à copier dans ChatGPT.
-- Données conservées dans le stockage local du navigateur ; exporter régulièrement une sauvegarde JSON.
+## Nouveautés
+- Identité visuelle Biohacking OS.
+- Coach proactif local fondé sur les repas, l’hydratation et les pesées enregistrées.
+- Rappels intelligents facultatifs : rappel repas si aucun repas n’est saisi après midi ; rappel hydratation si moins de 500 ml sont notés après 16 h.
+- Migration automatique des données v1/v2 vers v3 ; données conservées localement.
+- Aucun appel API, aucun coût IA.
 
-## Limites importantes
-- Le support de BarcodeDetector dépend du navigateur et de l'appareil. La saisie du code reste disponible.
-- Les informations Open Food Facts peuvent être absentes ou erronées : vérifier l'emballage et les portions.
-- Le coach intégré actuel est un bilan local et un assistant de préparation de demande, pas une connexion directe à un modèle IA. Une connexion IA réelle nécessite un serveur sécurisé pour protéger les clés API. Aucun secret API ne doit être placé dans le code public du dépôt.
-- Les recettes locales et leurs valeurs nutritionnelles sont des estimations par portion.
+## Limites
+Le coach est un moteur de règles local, pas un modèle conversationnel. Les notifications nécessitent l’autorisation du navigateur et sont opportunistes : elles sont vérifiées lorsque l’application est ouverte ou active ; Android/Chrome peut suspendre l’application en arrière-plan. Pas de garantie de notification si l’application est complètement fermée.
