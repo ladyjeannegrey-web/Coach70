@@ -1,13 +1,17 @@
-# NEXUS v5.5.3 – correctif de mise à jour
+# NEXUS v5.6.0
 
-Archive à envoyer à la racine du dépôt GitHub Pages.
+PWA locale de suivi nutritionnel et habitudes.
 
-- Cache du service worker renouvelé (`nexus-v5-5-3`).
-- Suppression des anciens caches NEXUS à l’activation.
-- Vérification de mise à jour du service worker au lancement.
-- Navigation réseau prioritaire avec repli hors ligne.
-- Icônes personnalisées conservées.
-- Photos des recettes intégrées dans `index.html` : aucun dossier d’images.
-- Données locales de l’application conservées (aucune clé de stockage modifiée).
+## Mise à jour
+Remplacer les fichiers du dépôt GitHub Pages par les fichiers de cette archive, directement à la racine, puis effectuer un commit sur la branche publiée.
 
-Téléverser les 7 fichiers à la racine du dépôt, en remplaçant les précédents, puis Commit changes.
+## Nouveautés v5.6.0
+- Bibliothèque de recettes locale repliée par défaut pour alléger l'écran Recettes.
+- Générateur NEXUS AI sans API : prépare un prompt à copier dans ChatGPT, puis permet d'importer la recette au format JSON dans la bibliothèque locale.
+- Les recettes créées par IA sont conservées dans le stockage local dédié `nexus_saved_recipes_v1`.
+- Cache du service worker incrémenté en `nexus-v5-6-0` pour déclencher la mise à jour.
+
+## Données
+Les clés de stockage existantes de NEXUS ne sont pas modifiées. Les recettes générées sont stockées séparément sur l'appareil. Exporter régulièrement les données depuis les paramètres.
+
+La génération IA nécessite d'ouvrir ChatGPT et de lui envoyer le prompt préparé par NEXUS. Aucune API ni clé n'est intégrée à cette version. Les macros retournées par ChatGPT restent des estimations.
