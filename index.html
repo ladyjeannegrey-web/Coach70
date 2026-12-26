@@ -34,7 +34,7 @@ body{background:radial-gradient(ellipse at 82% -8%,#123b3b 0,transparent 36%),ra
 </style>
 </head>
 <body><div class="onboard" id="firstRunOverlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle"><div class="onboard-panel"><div class="onboard-logo"><svg viewBox="0 0 128 110" aria-hidden="true"><g class="food-icon" fill="none" stroke="#55f2bd" stroke-width="3"><ellipse cx="64" cy="55" rx="42" ry="25"/><ellipse cx="64" cy="55" rx="31" ry="16"/><path d="M38 52c8-13 18-13 26-2 7 9 17 10 26-2" stroke="#c6ff72" stroke-width="4" stroke-linecap="round"/><path d="M64 24v-8m-8 8h16" stroke-linecap="round"/></g><g class="dna-icon" fill="none" stroke-linecap="round" stroke-width="3"><path d="M42 13c55 25-11 59 44 84M86 13C31 38 97 72 42 97" stroke="#55f2bd"/><path d="M49 22h30M43 36h42M43 51h42M43 66h42M49 81h30" stroke="#c6ff72" opacity=".9"/></g></svg></div><div class="onboard-title">NEXUS</div><div class="onboard-sub">YOUR BODY · YOUR DATA · YOUR EVOLUTION</div><h2 id="welcomeTitle">Bienvenue dans ton espace</h2><p>Avant de commencer, crée ton profil. Ces informations restent sur cet appareil et servent à personnaliser tes estimations.</p><form id="firstRunForm" onsubmit="completeFirstRun(event)"><label>Prénom ou pseudo</label><input id="firstName" maxlength="40" placeholder="Comment t’appelles-tu ?" required><div class="grid2"><div><label>Sexe pour les estimations</label><select id="firstSex"><option value="female">Femme</option><option value="male">Homme</option><option value="other">Autre / ne pas préciser</option></select></div><div><label>Âge</label><input id="firstAge" type="number" min="15" max="100" placeholder="Âge" required></div></div><div class="grid2"><div><label>Taille (cm)</label><input id="firstHeight" type="number" min="120" max="230" placeholder="Taille" required></div><div><label>Poids actuel (kg)</label><input id="firstWeight" type="number" min="30" max="300" step="0.1" placeholder="Poids" required></div></div><div class="grid2"><div><label>Objectif</label><select id="firstObjective"><option value="loss">Perte de poids</option><option value="maintain">Maintien</option><option value="gain">Prise de poids</option></select></div><div><label>Poids objectif (kg)</label><input id="firstGoal" type="number" min="30" max="300" step="0.1" placeholder="Facultatif"></div></div><label>Activité habituelle</label><select id="firstActivity"><option value="1.2">Sédentaire</option><option value="1.375">Légèrement active</option><option value="1.55">Modérément active</option><option value="1.725">Très active</option></select><button class="btn" type="submit">Créer mon profil et commencer</button></form><div class="onboard-note">Configuration demandée une seule fois · Données locales et privées</div></div></div><div class="app">
-<div class="top"><div><div class="brand">◉ NEXUS <span class="pill">BIOHACKING OS · v5.7.9</span></div><div class="micro">PERSONAL PERFORMANCE SYSTEM</div></div><div class="date" id="todayLabel"></div></div>
+<div class="top"><div><div class="brand">◉ NEXUS <span class="pill">BIOHACKING OS · v5.7.10</span></div><div class="micro">PERSONAL PERFORMANCE SYSTEM</div></div><div class="date" id="todayLabel"></div></div>
 
 <section id="home" class="view active">
 <div class="hero"><div class="signal">SYSTEM READY · LOCAL MODE</div><div class="eyebrow" style="margin-top:12px">Mission personnelle</div><h1>Optimise. Observe. Progresse.</h1><p>Ton espace personnel. Tes données. Ta progression.</p>
@@ -97,7 +97,7 @@ body{background:radial-gradient(ellipse at 82% -8%,#123b3b 0,transparent 36%),ra
 <section id="settings" class="view"><h1>Mon profil</h1><p>Un profil par téléphone. Les données de chaque personne restent séparées sur son appareil.</p><div class="formcard"><label>Prénom ou pseudo</label><input id="profileName" maxlength="40" placeholder="Ton prénom ou pseudo"><div class="grid2"><div><label>Sexe utilisé pour les estimations</label><select id="profileSex"><option value="female">Femme</option><option value="male">Homme</option><option value="other">Autre / ne pas préciser</option></select></div><div><label>Objectif</label><select id="profileObjective"><option value="loss">Perte de poids</option><option value="maintain">Maintien</option><option value="gain">Prise de poids</option></select></div></div><label>Activité habituelle</label><select id="profileActivity"><option value="1.2">Sédentaire</option><option value="1.375">Légèrement active</option><option value="1.55">Modérément active</option><option value="1.725">Très active</option></select><label>Poids de départ (kg)</label><input id="startInput" type="number" step=".1"><label>Objectif (kg)</label><input id="goalInput" type="number" step=".1"><label>Taille (cm)</label><input id="heightInput" type="number"><label>Âge</label><input id="ageInput" type="number"><button class="btn" onclick="saveProfile()">Enregistrer le profil</button><div id="profileEstimate" class="info">Les estimations apparaîtront après avoir complété le profil. Elles ne constituent pas une prescription médicale.</div></div>
 <div class="formcard"><h2>Données et sauvegarde locale</h2><p>Tes données restent dans le stockage local de ce navigateur. Pas de compte ni de synchronisation cloud. Exporte régulièrement une sauvegarde JSON.</p>
 <div class="btnrow"><button class="btn secondary" onclick="exportData()">Exporter mes données</button><button class="btn danger" onclick="clearData()">Tout effacer</button></div><label>Importer une sauvegarde</label><input id="importFile" type="file" accept="application/json" onchange="importData(event)"></div>
-<div class="footer">NEXUS · BIOHACKING OS · v5.7.9 · LOCAL FIRST</div></section>
+<div class="footer">NEXUS · BIOHACKING OS · v5.7.10 · LOCAL FIRST</div></section>
 </div>
 
 <nav class="tabs">
@@ -117,7 +117,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let data=JSON.parse(localStorage.getItem(NEXUS_KEY)||'null')||JSON.parse(localStorage.getItem(KEY3)||'null')||JSON.parse(localStorage.getItem(KEY2)||'null')||JSON.parse(localStorage.getItem(KEY)||'null')||{profile:{start:0,goal:0,height:0,age:0},weights:[],foods:[],water:{},notes:{}};
 data.profile=data.profile||{start:0,goal:0,height:0,age:0}; data.profile.name=data.profile.name||''; data.profile.sex=data.profile.sex||'female'; data.profile.objective=data.profile.objective||'loss'; data.profile.activity=data.profile.activity||1.2; data.favorites=data.favorites||[];data.preferences=data.preferences||{notifications:false};data.notes=data.notes||{};data.weights=data.weights||[];data.foods=data.foods||[];data.water=data.water||{};data.notes=data.notes||{};
 function save(){localStorage.setItem(NEXUS_KEY,JSON.stringify(data)); localStorage.setItem(KEY3,JSON.stringify(data));render();if(document.getElementById('coach')?.classList.contains('active'))renderCoach();if(document.getElementById('stats')?.classList.contains('active'))renderStats()}
-function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='recipes')renderRecipes();if(id==='coach')renderCoach();if(id==='home')renderCoach();if(id==='stats')renderStats();window.scrollTo(0,0)}
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='recipes')renderRecipes();if(id==='coach')renderCoach();if(id==='stats')renderStats();window.scrollTo(0,0)}
 function fmt(n){return Number(n||0).toLocaleString('fr-BE',{maximumFractionDigits:1})}
 function setNutritionFields(v){foodCal.value=v.cal==null?'':Number(v.cal).toFixed(1);foodProtein.value=v.protein==null?'':Number(v.protein).toFixed(1);foodCarbs.value=v.carbs==null?'':Number(v.carbs).toFixed(1);foodFat.value=v.fat==null?'':Number(v.fat).toFixed(1)}
 function captureManualNutritionBasis(){const form=document.getElementById('foodForm');if(form.dataset.source==='off')return;const q=Number(foodQty.value);if(!q||q<=0)return;const vals={cal:Number(foodCal.value)||0,protein:Number(foodProtein.value)||0,carbs:Number(foodCarbs.value)||0,fat:Number(foodFat.value)||0};form.dataset.per100=JSON.stringify(Object.fromEntries(Object.entries(vals).map(([k,v])=>[k,v*100/q])));document.getElementById('nutritionBasisHint').textContent='Référence calculée à partir de ta quantité et de tes valeurs saisies. Les prochaines modifications de quantité seront recalculées.';}
@@ -166,31 +166,36 @@ out.innerHTML=`<div class="card" style="margin-top:10px"><b>${esc(n)}</b><p>${es
 }catch(e){out.innerHTML='<div class="notice">Produit introuvable ou connexion indisponible. Vérifie le code ou ajoute-le manuellement.</div>'}
 }
 
-async function searchOFF(){
-let q=document.getElementById('offSearch').value.trim(),out=document.getElementById('offResults');
-if(q.length<2){out.innerHTML='<p>Entre au moins deux caractères.</p>';return}
-out.innerHTML='<p>Recherche dans la base communautaire Open Food Facts…</p>';
-const fields='product_name,product_name_fr,brands,nutriments,code,quantity';
-const urls=[
-'https://world.openfoodfacts.org/cgi/search.pl?search_terms='+encodeURIComponent(q)+'&search_simple=1&action=process&json=1&page_size=20&fields='+fields,
-'https://world.openfoodfacts.net/cgi/search.pl?search_terms='+encodeURIComponent(q)+'&search_simple=1&action=process&json=1&page_size=20&fields='+fields
-];
-let lastError=null,ps=[];
-for(const u of urls){
- try{
-  const r=await fetch(u,{method:'GET',headers:{'Accept':'application/json'}});
-  if(!r.ok)throw new Error('HTTP '+r.status);
-  const j=await r.json();
-  if(!Array.isArray(j.products))throw new Error('Réponse non reconnue');
-  ps=j.products;break;
- }catch(e){lastError=e;}
+function offNormalize(value){return String(value||'').toLocaleLowerCase('fr').replace(/œ/g,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ')}
+function offStem(token){return token.length>3&&token.endsWith('s')?token.slice(0,-1):token}
+function offMatchScore(query,name){
+ const q=offNormalize(query),n=offNormalize(name);if(!q||!n)return -1;
+ if(n===q)return 100;
+ if(n.startsWith(q+' '))return 90;
+ const qt=q.split(' ').map(offStem),nt=n.split(' ').map(offStem);
+ if(qt.every(t=>nt.some(x=>x===t)))return 80;
+ if(qt.length===1&&nt.some(x=>x.startsWith(qt[0])))return 70;
+ return -1;
 }
-if(lastError&&!ps.length){out.innerHTML='<div class="notice">Open Food Facts ne répond pas pour le moment. Vérifie ta connexion et réessaie. Tu peux aussi saisir « café noir » dans le catalogue local.</div>';return}
-const norm=v=>(v||'').toLocaleLowerCase('fr').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-ps=ps.filter(p=>(p.product_name_fr||p.product_name)&&p.nutriments)
- .sort((a,b)=>{const qn=norm(q),an=norm(a.product_name_fr||a.product_name),bn=norm(b.product_name_fr||b.product_name);return (an===qn?-2:an.startsWith(qn)?-1:0)-(bn===qn?-2:bn.startsWith(qn)?-1:0)}).slice(0,15);
-out.innerHTML=ps.map(p=>{let n=p.nutriments||{},name=p.product_name_fr||p.product_name,cal=Number(n['energy-kcal_100g'])||Number(n['energy-kcal_value'])||0,protein=Number(n.proteins_100g)||0,carbs=Number(n.carbohydrates_100g)||0,fat=Number(n.fat_100g)||0,brand=p.brands||'Marque non renseignée',payload={name,qty:100,per100:{cal,protein,carbs,fat}};return `<div class="entry"><div><b>${esc(name)}</b><small>Open Food Facts · ${esc(brand)} · ${fmt(cal)} kcal / 100 g</small><small>P ${fmt(protein)} g · G ${fmt(carbs)} g · L ${fmt(fat)} g</small></div><button class="btn secondary" onclick='addFoodFromProduct(${JSON.stringify(payload).replace(/'/g,"&#39;")})'>Choisir</button></div>`}).join('')||'<div class="empty">Aucun produit trouvé pour cette recherche. Essaie « café », « espresso » ou le nom de la marque.</div>';
-out.insertAdjacentHTML('beforeend','<p class="small">Source communautaire : les fiches peuvent être incomplètes ou contenir des erreurs. Vérifie l’étiquette du produit.</p>');
+async function searchOFF(){
+ let q=document.getElementById('offSearch').value.trim(),out=document.getElementById('offResults');
+ if(q.length<2){out.innerHTML='<p>Entre au moins deux caractères.</p>';return}
+ out.innerHTML='<p>Recherche des produits correspondant à « '+esc(q)+' »…</p>';
+ const fields='product_name,product_name_fr,brands,nutriments,code,quantity';
+ const urls=[
+ 'https://world.openfoodfacts.org/cgi/search.pl?search_terms='+encodeURIComponent(q)+'&search_simple=1&action=process&json=1&page_size=100&fields='+fields,
+ 'https://world.openfoodfacts.net/cgi/search.pl?search_terms='+encodeURIComponent(q)+'&search_simple=1&action=process&json=1&page_size=100&fields='+fields
+ ];
+ let lastError=null,ps=[];
+ for(const u of urls){try{const r=await fetch(u,{method:'GET',headers:{'Accept':'application/json'}});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!Array.isArray(j.products))throw new Error('Réponse non reconnue');ps=j.products;break}catch(e){lastError=e}}
+ if(lastError&&!ps.length){out.innerHTML='<div class="notice">Open Food Facts ne répond pas pour le moment. Vérifie ta connexion et réessaie. Tu peux aussi encoder l’aliment manuellement.</div>';return}
+ // The legacy OFF text endpoint can return broad, weak matches. Keep only names that genuinely match the query.
+ const ranked=ps.map(p=>{const name=p.product_name_fr||p.product_name||'';return {p,name,score:offMatchScore(q,name)}})
+  .filter(x=>x.score>=0&&x.p.nutriments&&Object.keys(x.p.nutriments).some(k=>k.endsWith('_100g')))
+  .sort((a,b)=>b.score-a.score || ((b.p.nutriments&&b.p.nutriments.proteins_100g!=null)?1:0)-((a.p.nutriments&&a.p.nutriments.proteins_100g!=null)?1:0));
+ const unique=[],seen=new Set();for(const x of ranked){const key=offNormalize(x.name)+'|'+String(x.p.brands||'').toLowerCase();if(!seen.has(key)){seen.add(key);unique.push(x)}if(unique.length===15)break}
+ out.innerHTML=unique.map(({p,name})=>{let n=p.nutriments||{},cal=Number(n['energy-kcal_100g'])||Number(n['energy-kcal_value'])||0,protein=Number(n.proteins_100g)||0,carbs=Number(n.carbohydrates_100g)||0,fat=Number(n.fat_100g)||0,brand=p.brands||'Marque non renseignée',payload={name,qty:100,per100:{cal,protein,carbs,fat}};return `<div class="entry"><div><b>${esc(name)}</b><small>Open Food Facts · ${esc(brand)} · ${fmt(cal)} kcal / 100 g</small><small>P ${fmt(protein)} g · G ${fmt(carbs)} g · L ${fmt(fat)} g</small></div><button class="btn secondary" onclick='addFoodFromProduct(${JSON.stringify(payload).replace(/'/g,"&#39;")})'>Choisir</button></div>`}).join('')||'<div class="empty">Aucun produit suffisamment pertinent trouvé pour « '+esc(q)+' ». Essaie une autre formulation, scanne le code-barres ou utilise la saisie manuelle. NEXUS préfère ne rien afficher plutôt que de te proposer un aliment hors sujet.</div>';
+ if(unique.length)out.insertAdjacentHTML('beforeend','<p class="small">Résultats filtrés par correspondance du nom. Source communautaire : vérifie l’étiquette, les portions et les valeurs nutritionnelles.</p>');
 }
 function chartEmpty(msg){return '<div class="chart-empty">'+esc(msg)+'</div>'}
 function chartSvgLine(items,key,opts={}){if(!items.length)return chartEmpty(opts.empty||'Pas encore assez de données.');const W=340,H=166,L=38,R=10,T=12,B=28,vals=items.map(x=>Number(x[key])).filter(Number.isFinite);if(!vals.length)return chartEmpty('Données insuffisantes.');let min=Math.min(...vals),max=Math.max(...vals);if(opts.goal!==undefined){min=Math.min(min,opts.goal);max=Math.max(max,opts.goal)}if(max===min){max+=1;min-=1}const pad=(max-min)*.12;min-=pad;max+=pad;const x=i=>L+(W-L-R)*(items.length===1?.5:i/(items.length-1)),y=v=>T+(H-T-B)*(1-(v-min)/(max-min));let grid=[0,1,2,3].map(i=>{let v=min+(max-min)*i/3,yy=y(v);return `<line class="chart-grid" x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}"/><text class="chart-label" x="${L-6}" y="${yy+3}" text-anchor="end">${fmt(v)}</text>`}).join('');let path=items.map((d,i)=>(i?'L':'M')+x(i)+','+y(Number(d[key])).toString()).join(' ');let goal=opts.goal!==undefined?`<line class="chart-goal" x1="${L}" x2="${W-R}" y1="${y(opts.goal)}" y2="${y(opts.goal)}"/>`:'';let dots=items.map((d,i)=>`<circle class="chart-dot" cx="${x(i)}" cy="${y(Number(d[key]))}" r="3.3"><title>${esc(d.label)} : ${fmt(d[key])} ${esc(opts.unit||'')}</title></circle>`).join('');let labels=[items[0],items[Math.floor((items.length-1)/2)],items[items.length-1]].filter((d,i,a)=>a.findIndex(z=>z.label===d.label)===i).map(d=>`<text class="chart-label" x="${x(items.indexOf(d))}" y="${H-7}" text-anchor="middle">${esc(d.short||d.label)}</text>`).join('');return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.aria||'Graphique')}">${grid}${goal}<path class="chart-line" d="${path}"/>${dots}${labels}</svg>`}

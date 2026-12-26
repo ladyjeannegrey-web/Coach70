@@ -1,9 +1,9 @@
-NEXUS v5.7.9 — Retour au coach local amélioré
+# NEXUS v5.7.10 — Recherche alimentaire plus pertinente
 
-Cette version retire entièrement le chat Cloudflare et revient au coach local de NEXUS v5.7.0 : analyse quotidienne basée sur les données enregistrées, tendances, check-in, notifications facultatives et rapport quotidien exportable. Aucun appel API ni service externe.
+Cette version améliore la recherche Open Food Facts : normalisation des accents et de la ligature œ, tolérance au singulier/pluriel, classement par correspondance du nom et filtrage strict des résultats hors sujet. Une recherche « œuf » ne doit plus afficher de brioche, de madeleines ou de mayonnaise simplement remontées par le moteur communautaire. Si aucun résultat ne correspond, NEXUS l’indique clairement et propose le scan ou la saisie manuelle.
 
-Mise à jour : remplacer les fichiers de la racine du dépôt GitHub Pages par ceux de cette archive, puis valider le commit. Le cache Service Worker est renouvelé (nexus-v5-7-9).
+La recherche par code-barres, les recettes, le journal et les autres fonctions sont conservés. Le cache Service Worker est renouvelé (`nexus-v5-7-10`).
 
-IMPORTANT : la clé de stockage locale nexus_data_v5 est conservée. Ne pas effacer les données du navigateur et ne pas désinstaller l’application. Les données existantes restent sur l’appareil.
+**Données personnelles :** la clé locale `nexus_data_v5` et les structures de données ne sont pas modifiées. Ne pas effacer les données du navigateur et ne pas désinstaller l’application.
 
-Amélioration recherche recettes du monde : ajout de synonymes français (dont raviolis → ravioli) et recherche de secours par ingrédient lorsque la recherche par nom ne renvoie aucun résultat.
+Mise à jour : remplacer les fichiers de la racine du dépôt GitHub Pages par ceux de cette archive, puis valider le commit. Cette archive n’est pas déployée automatiquement sur GitHub Pages.
