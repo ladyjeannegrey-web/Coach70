@@ -1,13 +1,14 @@
-NEXUS v5.7.17 — correctif de transmission du contexte Gemma 4
+NEXUS v5.7.18 — rendu Markdown des réponses Gemma 4
 
-Basée sur NEXUS v5.7.16.
+Basée sur NEXUS v5.7.17.
 
-Correctif : le contexte personnel NEXUS explicitement autorisé est ajouté au dernier message utilisateur dans le payload envoyé au Worker Cloudflare. Il n’est plus envoyé comme message `system`, car le Worker ne conserve pas ce rôle dans son flux vers Gemma 4.
+Nouveautés :
+- Rendu lisible des titres Markdown, paragraphes, listes numérotées et à puces, gras, italique, barré et code en ligne dans les réponses de Gemma 4.
+- Les messages de l’utilisatrice restent affichés en texte brut.
+- Le rendu échappe le HTML avant de générer les éléments de mise en forme afin de ne pas exécuter de balisage fourni par le modèle.
 
-Confidentialité :
-- Le partage reste désactivé par défaut.
-- Seules les catégories cochées sont ajoutées.
-- Aucun accès au téléphone ou aux données hors NEXUS.
-- Le contexte n’est joint qu’à la requête sortante ; l’historique local des messages reste inchangé.
-
-Données : la clé localStorage `nexus_data_v5` est conservée. Aucun effacement ni migration destructive.
+Conservé :
+- Partage facultatif du contexte NEXUS et catégories autorisées.
+- Envoi du contexte dans le dernier message utilisateur au Worker Cloudflare.
+- Stockage local `nexus_data_v5` inchangé.
+- Aucun accès aux données du téléphone hors NEXUS.
