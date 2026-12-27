@@ -339,5 +339,91 @@ initializeFirstRun();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{});
 
 
-// NEXUS v5.7.13 — assistant conversationnel Cloudflare, séparé du coach local.\nconst NEXUS_AI_ENDPOINT='https://nexus-ai.lady-jeanne-grey.workers.dev/';\nlet nexusAIConversation=[];\nfunction nexusAIAppend(role,text){const log=document.getElementById('aiChatLog');if(!log)return;const node=document.createElement('div');node.className='ai-msg '+(role==='user'?'user':role==='assistant'?'assistant':'system');node.textContent=String(text);log.appendChild(node);log.scrollTop=log.scrollHeight;}\nfunction nexusAIDailyContext(){const d=getDaily(),p=data.profile||{},foods=(data.foods||[]).filter(x=>x.date===today()),last=(data.weights||[]).slice(-1)[0];return 'CONTEXTE NEXUS DU JOUR (données enregistrées, potentiellement incomplètes)\nProfil : '+(p.age||'âge non renseigné')+' ans, '+(p.height||'taille non renseignée')+' cm, objectif '+(p.objective||'non précisé')+'. Poids cible : '+(p.goal||'non renseigné')+' kg.\nAujourd’hui : '+d.n+' prises enregistrées ; '+Math.round(d.cal)+' kcal et '+Number(d.protein||0).toFixed(1)+' g de protéines renseignées ; hydratation '+d.water+' ml.\nDernière pesée : '+(last?last.value+' kg le '+last.date:'aucune pesée connue')+'.\nAliments saisis aujourd’hui : '+(foods.length?foods.map(x=>x.name+' ('+(x.qty||'quantité non précisée')+')').join('; '):'aucun aliment saisi aujourd’hui')+'.\nImportant : les données non consignées ne doivent pas être considérées comme absentes. Ne pas inventer de valeurs nutritionnelles.';}\nasync function checkNexusAIConnection(){const status=document.getElementById('aiChatStatus');if(!status)return;try{const r=await fetch(NEXUS_AI_ENDPOINT,{method:'GET',headers:{'Accept':'application/json'},cache:'no-store'});const j=await r.json();if(!r.ok||j.status!=='online')throw new Error(j.error||'Service indisponible');status.textContent='Cloudflare connecté · '+(j.model||'Workers AI')+' · prêt à discuter.';}catch(e){status.textContent='Connexion non vérifiée. Le coach local reste disponible. '+(e.message||'');}}\nasync function sendNexusAIMessage(){const input=document.getElementById('aiChatInput'),btn=document.getElementById('aiSendBtn'),status=document.getElementById('aiChatStatus');if(!input||!btn||!status)return;const text=(input.value||'').trim();if(!text)return;if(text.length>4000){status.textContent='Message trop long (4 000 caractères maximum).';return;}if(!navigator.onLine){status.textContent='Pas de connexion Internet. Le coach local reste disponible.';return;}if(nexusAIConversation.length>=18)nexusAIConversation=nexusAIConversation.slice(-16);let content=text;if(document.getElementById('aiIncludeData')?.checked)content+='\n\n'+nexusAIDailyContext();nexusAIConversation.push({role:'user',content});nexusAIAppend('user',text);input.value='';btn.disabled=true;btn.textContent='NEXUS réfléchit…';status.textContent='Envoi à Cloudflare Workers AI…';try{const response=await fetch(NEXUS_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({messages:nexusAIConversation})});let payload;try{payload=await response.json();}catch(e){throw new Error('Réponse illisible du Worker (HTTP '+response.status+').');}if(!response.ok)throw new Error(payload?.error||('Erreur HTTP '+response.status));const reply=payload?.reply;if(typeof reply!=='string'||!reply.trim())throw new Error(payload?.error||'Le modèle n’a pas renvoyé de réponse.');nexusAIConversation.push({role:'assistant',content:reply});nexusAIAppend('assistant',reply);status.textContent='Réponse reçue · Cloudflare Workers AI';}catch(error){nexusAIConversation.pop();status.textContent='Échec de la connexion : '+(error?.message||'erreur inconnue')+'. Le bilan local reste disponible.';nexusAIAppend('system','Je n’ai pas pu joindre le modèle IA. Tu peux réessayer ; tes données locales ne sont pas affectées.');}finally{btn.disabled=false;btn.textContent='Envoyer à NEXUS';}}\nfunction clearNexusAIChat(){nexusAIConversation=[];const log=document.getElementById('aiChatLog');if(log)log.innerHTML='<div class="ai-msg assistant">Nouvelle conversation. Je suis prête à t’aider !</div>';const input=document.getElementById('aiChatInput');if(input)input.value='';const status=document.getElementById('aiChatStatus');if(status)status.textContent='Nouvelle conversation · aucun échange précédent conservé.';}\n(function bindNexusCloudChat(){const button=document.getElementById('aiSendBtn'),input=document.getElementById('aiChatInput'),clear=document.getElementById('aiClearBtn');if(!button||!input)return;button.addEventListener('click',event=>{event.preventDefault();sendNexusAIMessage();});clear?.addEventListener('click',event=>{event.preventDefault();clearNexusAIChat();});input.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();button.click();}});checkNexusAIConnection();})();
+// NEXUS v5.7.14 — assistant conversationnel Cloudflare, séparé du coach local.
+const NEXUS_AI_ENDPOINT = 'https://nexus-ai.lady-jeanne-grey.workers.dev/';
+let nexusAIConversation = [];
+function nexusAIAppend(role, text) {
+  const log = document.getElementById('aiChatLog');
+  if (!log) return;
+  const node = document.createElement('div');
+  node.className = 'ai-msg ' + (role === 'user' ? 'user' : role === 'assistant' ? 'assistant' : 'system');
+  node.textContent = String(text);
+  log.appendChild(node);
+  log.scrollTop = log.scrollHeight;
+}
+function nexusAIDailyContext() {
+  const d = getDaily(), p = data.profile || {};
+  const foods = (data.foods || []).filter(x => x.date === today());
+  const last = (data.weights || []).slice(-1)[0];
+  return 'CONTEXTE NEXUS DU JOUR (données enregistrées, potentiellement incomplètes)\n' +
+    'Profil : ' + (p.age || 'âge non renseigné') + ' ans, ' + (p.height || 'taille non renseignée') + ' cm, objectif ' + (p.objective || 'non précisé') + '. Poids cible : ' + (p.goal || 'non renseigné') + ' kg.\n' +
+    'Aujourd’hui : ' + d.n + ' prises enregistrées ; ' + Math.round(d.cal) + ' kcal et ' + Number(d.protein || 0).toFixed(1) + ' g de protéines renseignées ; hydratation ' + d.water + ' ml.\n' +
+    'Dernière pesée : ' + (last ? last.value + ' kg le ' + last.date : 'aucune pesée connue') + '.\n' +
+    'Aliments saisis aujourd’hui : ' + (foods.length ? foods.map(x => x.name + ' (' + (x.qty || 'quantité non précisée') + ')').join('; ') : 'aucun aliment saisi aujourd’hui') + '.\n' +
+    'Important : les données non consignées ne doivent pas être considérées comme absentes. Ne pas inventer de valeurs nutritionnelles.';
+}
+async function nexusAIFetch(url, options = {}, timeoutMs = 12000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try { return await fetch(url, { ...options, signal: controller.signal, cache: 'no-store' }); }
+  catch (error) {
+    if (error && error.name === 'AbortError') throw new Error('Délai dépassé après ' + Math.round(timeoutMs / 1000) + ' secondes.');
+    throw error;
+  } finally { clearTimeout(timer); }
+}
+async function checkNexusAIConnection() {
+  const status = document.getElementById('aiChatStatus');
+  if (!status) return;
+  status.textContent = 'Test de connexion Cloudflare en cours…';
+  try {
+    const response = await nexusAIFetch(NEXUS_AI_ENDPOINT, { method: 'GET', headers: { 'Accept': 'application/json' } }, 10000);
+    let payload;
+    try { payload = await response.json(); } catch { throw new Error('Réponse non JSON (HTTP ' + response.status + ').'); }
+    if (!response.ok) throw new Error(payload?.error || 'HTTP ' + response.status);
+    if (payload?.status !== 'online') throw new Error(payload?.error || 'Réponse de santé inattendue.');
+    status.textContent = 'Cloudflare connecté · ' + (payload.model || 'Workers AI') + ' · prêt à discuter.';
+  } catch (error) {
+    status.textContent = 'Cloudflare non joignable : ' + (error?.message || 'erreur réseau') + '. Le coach local reste disponible.';
+  }
+}
+async function sendNexusAIMessage() {
+  const input = document.getElementById('aiChatInput'), btn = document.getElementById('aiSendBtn'), status = document.getElementById('aiChatStatus');
+  if (!input || !btn || !status) return;
+  const text = (input.value || '').trim();
+  if (!text) return;
+  if (text.length > 4000) { status.textContent = 'Message trop long (4 000 caractères maximum).'; return; }
+  if (!navigator.onLine) { status.textContent = 'Pas de connexion Internet. Le coach local reste disponible.'; return; }
+  if (nexusAIConversation.length >= 18) nexusAIConversation = nexusAIConversation.slice(-16);
+  let content = text;
+  if (document.getElementById('aiIncludeData')?.checked) content += '\n\n' + nexusAIDailyContext();
+  nexusAIConversation.push({ role: 'user', content });
+  nexusAIAppend('user', text); input.value = ''; btn.disabled = true; btn.textContent = 'NEXUS réfléchit…'; status.textContent = 'Envoi à Cloudflare Workers AI…';
+  try {
+    const response = await nexusAIFetch(NEXUS_AI_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ messages: nexusAIConversation }) }, 45000);
+    let payload;
+    try { payload = await response.json(); } catch { throw new Error('Réponse illisible du Worker (HTTP ' + response.status + ').'); }
+    if (!response.ok) throw new Error(payload?.error || ('Erreur HTTP ' + response.status));
+    const reply = payload?.reply;
+    if (typeof reply !== 'string' || !reply.trim()) throw new Error(payload?.error || 'Le modèle n’a pas renvoyé de réponse.');
+    nexusAIConversation.push({ role: 'assistant', content: reply }); nexusAIAppend('assistant', reply); status.textContent = 'Réponse reçue · Cloudflare Workers AI';
+  } catch (error) {
+    nexusAIConversation.pop(); status.textContent = 'Échec de la connexion : ' + (error?.message || 'erreur inconnue') + '. Le bilan local reste disponible.';
+    nexusAIAppend('system', 'Je n’ai pas pu joindre le modèle IA. Tu peux réessayer ; tes données locales ne sont pas affectées.');
+  } finally { btn.disabled = false; btn.textContent = 'Envoyer à NEXUS'; }
+}
+function clearNexusAIChat() {
+  nexusAIConversation = [];
+  const log = document.getElementById('aiChatLog');
+  if (log) log.innerHTML = '<div class="ai-msg assistant">Nouvelle conversation. Je suis prête à t’aider !</div>';
+  const input = document.getElementById('aiChatInput'); if (input) input.value = '';
+  const status = document.getElementById('aiChatStatus'); if (status) status.textContent = 'Nouvelle conversation · aucun échange précédent conservé.';
+}
+(function bindNexusCloudChat() {
+  const button = document.getElementById('aiSendBtn'), input = document.getElementById('aiChatInput'), clear = document.getElementById('aiClearBtn');
+  if (!button || !input) return;
+  button.addEventListener('click', event => { event.preventDefault(); sendNexusAIMessage(); });
+  clear?.addEventListener('click', event => { event.preventDefault(); clearNexusAIChat(); });
+  input.addEventListener('keydown', event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); button.click(); } });
+  checkNexusAIConnection();
+})();
 </script></body></html>
