@@ -100,9 +100,10 @@ body{background:radial-gradient(ellipse at 82% -8%,#123b3b 0,transparent 36%),ra
 <div class="formcard" style="margin-top:12px"><h2>Notifications intelligentes</h2><p>NEXUS peut te rappeler un objectif lorsqu'une donnée le justifie. Les rappels sont facultatifs.</p><label style="display:flex;align-items:center;gap:10px;font-size:14px"><input id="notifyEnabled" type="checkbox" onchange="toggleNotifications(this.checked)" style="width:auto;margin:5px 0"> Activer les notifications</label><div class="small" id="notifyStatus">Notifications désactivées.</div><button class="btn secondary" style="margin-top:8px" onclick="enableNotifications()">Autoriser sur cet appareil</button></div>
 <div class="formcard" style="margin-top:12px"><h2>Ta note du jour</h2><p>Ajoute ton ressenti pour rendre les bilans locaux plus pertinents.</p><textarea id="coachNote" rows="3" placeholder="Énergie, faim, sommeil, humeur…"></textarea><button class="btn" onclick="saveCoachNote()">Enregistrer mon check-in</button></div>
 <div class="formcard" style="margin-top:12px"><div class="tech-kicker">◈ Bilan exportable</div><h2>Emporter mon rapport</h2><p>Prépare un compte-rendu détaillé de ta journée avec tes repas, quantités, calories, macros, hydratation, pesées et notes. Tu peux ensuite le partager directement avec ChatGPT.</p><label for="reportDate">Journée à analyser</label><input id="reportDate" type="date"><div class="btnrow"><button class="btn" onclick="shareDailyReport()">Partager mon rapport</button><button class="btn secondary" onclick="downloadDailyReport()">Télécharger .txt</button></div><div class="small" id="reportStatus">Le rapport est généré sur ton téléphone. Aucune donnée n'est envoyée sans ton action.</div></div>
+<div class="formcard" id="aiPrivacyPanel" style="margin:12px 0;border:1px solid rgba(95,255,190,.28)"><div class="tech-kicker">◈ PRIVACY CONTROL · CONTEXTE NEXUS</div><h3>Choisir ce que NEXUS peut partager</h3><p class="small">Par défaut, aucun contexte personnel n’est envoyé. Si tu actives le partage, seules les catégories cochées ci-dessous sont ajoutées à tes messages vers Cloudflare Workers AI. Gemma 4 n’accède jamais directement à ton stockage ni au reste de ton téléphone.</p><label style="display:flex;align-items:center;gap:10px;font-size:14px"><input id="aiContextEnabled" type="checkbox" style="width:auto;margin:5px 0"> Autoriser le partage du contexte NEXUS</label><div id="aiContextOptions" style="display:grid;gap:7px;margin:10px 0 0 22px;opacity:.5"><label class="small"><input id="aiContextProfile" type="checkbox" disabled style="width:auto"> Profil (âge, taille, objectif et paramètres renseignés)</label><label class="small"><input id="aiContextNutrition" type="checkbox" disabled style="width:auto"> Alimentation du jour (repas et valeurs enregistrées)</label><label class="small"><input id="aiContextWeight" type="checkbox" disabled style="width:auto"> Suivi du poids (deux dernières pesées)</label><label class="small"><input id="aiContextWater" type="checkbox" disabled style="width:auto"> Hydratation du jour</label><label class="small"><input id="aiContextNotes" type="checkbox" disabled style="width:auto"> Note personnelle du jour</label></div><div class="small" id="aiPrivacyStatus" role="status" aria-live="polite" style="margin-top:9px">Conversation sans données personnelles.</div></div>
 <div class="ai-chat" id="nexusCloudChat">
-<div class="ai-chat-head"><div><div class="tech-kicker">◈ CLOUD AI · CLOUDFLARE WORKERS AI</div><h2 style="margin:5px 0">Parler avec NEXUS</h2></div><span class="signal" style="font-size:9px">LLAMA 3.1</span></div>
-<p class="small">Assistant conversationnel génératif. Le coach local continue de gérer tes analyses et tes indicateurs. Les messages sont envoyés à Cloudflare. Seuls les messages que tu écris sont envoyés à Cloudflare.</p>
+<div class="ai-chat-head"><div><div class="tech-kicker">◈ CLOUD AI · CLOUDFLARE WORKERS AI</div><h2 style="margin:5px 0">Parler avec NEXUS</h2></div><span class="signal" style="font-size:9px">GEMMA 4</span></div>
+<p class="small">Assistant conversationnel génératif. Le coach local continue de gérer tes analyses et tes indicateurs. Les messages sont envoyés à Cloudflare. Le contexte NEXUS ne part que si tu actives le partage et coches les catégories souhaitées.</p>
 <div class="ai-chat-log" id="aiChatLog" aria-live="polite"><div class="ai-msg assistant">Salut ! Je suis NEXUS. Pose-moi une question sur ton alimentation, tes habitudes ou ton suivi. On avance sans jugement et sans restriction extrême.</div></div>
 <textarea id="aiChatInput" rows="3" maxlength="4000" placeholder="Écris ton message à NEXUS…" aria-label="Message à NEXUS"></textarea>
 <div class="ai-chat-actions"><button class="btn" id="aiSendBtn" type="button">Envoyer à NEXUS</button><button class="btn secondary" id="aiClearBtn" type="button">Nouvelle conversation</button></div>
@@ -354,6 +355,68 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
 
   let messages = [];
   let busy = false;
+  const contextIds = ['Profile','Nutrition','Weight','Water','Notes'];
+  const contextConfig = () => {
+    data.preferences = data.preferences || {};
+    data.preferences.aiContext = data.preferences.aiContext || { enabled:false, profile:false, nutrition:false, weight:false, water:false, notes:false };
+    return data.preferences.aiContext;
+  };
+  const contextEnabled = $('aiContextEnabled');
+  const privacyStatus = $('aiPrivacyStatus');
+  function saveContextConfig() {
+    const cfg = contextConfig();
+    cfg.enabled = !!contextEnabled.checked;
+    for (const id of contextIds) cfg[id.toLowerCase()] = !!$('aiContext'+id).checked;
+    localStorage.setItem('nexus_data_v5', JSON.stringify(data));
+    syncContextControls();
+  }
+  function syncContextControls() {
+    const cfg = contextConfig();
+    contextEnabled.checked = !!cfg.enabled;
+    for (const id of contextIds) {
+      const el = $('aiContext'+id);
+      el.checked = !!cfg[id.toLowerCase()];
+      el.disabled = !cfg.enabled;
+    }
+    $('aiContextOptions').style.opacity = cfg.enabled ? '1' : '.5';
+    const selected = contextIds.some(id => cfg[id.toLowerCase()]);
+    privacyStatus.textContent = cfg.enabled && selected ? 'Partage activé · seules les catégories cochées seront envoyées.' : 'Conversation sans données personnelles.';
+  }
+  function buildNexusContext() {
+    const cfg = contextConfig();
+    if (!cfg.enabled) return '';
+    const sections = [];
+    const date = typeof today === 'function' ? today() : new Date().toLocaleDateString('en-CA');
+    const foods = (data.foods || []).filter(x => x.date === date);
+    const num = v => Number(v || 0).toLocaleString('fr-BE',{maximumFractionDigits:1});
+    if (cfg.profile) {
+      const p = data.profile || {}, parts = [];
+      if (p.age) parts.push('Âge : '+p.age+' ans');
+      if (p.height) parts.push('Taille : '+p.height+' cm');
+      if (p.sex) parts.push('Sexe renseigné : '+(p.sex==='female'?'femme':p.sex==='male'?'homme':p.sex));
+      if (p.objective) parts.push('Objectif : '+({loss:'perte de poids',maintenance:'maintien',gain:'prise de poids'}[p.objective]||p.objective));
+      if (p.activity) parts.push('Facteur d’activité renseigné : '+p.activity);
+      if (parts.length) sections.push('PROFIL NEXUS\n'+parts.join('\n'));
+    }
+    if (cfg.nutrition) {
+      const sum = k => foods.reduce((a,x)=>a+(Number(x[k])||0),0);
+      const lines = foods.slice(0,30).map(x => `- ${x.type||'Repas'} : ${x.name||'Aliment'} ; quantité ${x.qty||'non précisée'} ; ${x.cal==null?'kcal non renseignées':num(x.cal)+' kcal'} ; protéines ${x.protein==null?'?':num(x.protein)+' g'} ; glucides ${x.carbs==null?'?':num(x.carbs)+' g'} ; lipides ${x.fat==null?'?':num(x.fat)+' g'}`);
+      sections.push('ALIMENTATION DU '+date+'\nEntrées : '+foods.length+' ; énergie renseignée : '+num(sum('cal'))+' kcal ; protéines : '+num(sum('protein'))+' g ; glucides : '+num(sum('carbs'))+' g ; lipides : '+num(sum('fat'))+' g\n'+(lines.join('\n')||'Aucune entrée enregistrée.'));
+    }
+    if (cfg.weight) {
+      const weights = (data.weights||[]).slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')).slice(-2);
+      sections.push('SUIVI DU POIDS\n'+(weights.map(x=>'- '+(x.date||'Date inconnue')+' : '+num(x.value)+' kg').join('\n')||'Aucune pesée enregistrée.'));
+    }
+    if (cfg.water) sections.push('HYDRATATION DU '+date+'\n'+num((data.water||{})[date]||0)+' ml enregistrés.');
+    if (cfg.notes) {
+      const note = String((data.notes||{})[date]||'').trim();
+      if (note) sections.push('NOTE PERSONNELLE DU '+date+'\n'+note.slice(0,1500));
+    }
+    return sections.length ? 'CONTEXTE NEXUS AUTORISÉ PAR L’UTILISATRICE\nDate : '+date+'\nUtilise ces éléments comme contexte facultatif. Distingue les données présentes des données manquantes et ne suppose rien au-delà.\n\n'+sections.join('\n\n') : '';
+  }
+  contextEnabled.addEventListener('change', saveContextConfig);
+  for (const id of contextIds) $('aiContext'+id).addEventListener('change', saveContextConfig);
+  syncContextControls();
 
   function show(role, content) {
     const item = document.createElement('div');
@@ -416,11 +479,16 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
     status.textContent = 'Envoi à Cloudflare Workers AI…';
 
     try {
+      const nexusContext = buildNexusContext();
+      const outboundMessages = nexusContext
+        ? [{ role: 'system', content: nexusContext }, ...messages]
+        : messages;
       const response = await request(ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ messages })
+        body: JSON.stringify({ messages: outboundMessages })
       }, 45000);
+      privacyStatus.textContent = nexusContext ? 'Contexte personnel NEXUS envoyé · catégories autorisées uniquement.' : 'Conversation sans données personnelles.';
       let body;
       try { body = await response.json(); }
       catch { throw new Error('Réponse non JSON (HTTP ' + response.status + ').'); }
@@ -456,6 +524,7 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
     log.innerHTML = '<div class="ai-msg assistant">Nouvelle conversation. Je suis prête à t’aider !</div>';
     input.value = '';
     status.textContent = 'Nouvelle conversation.';
+    syncContextControls();
   });
 
   healthCheck();

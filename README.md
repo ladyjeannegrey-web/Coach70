@@ -1,9 +1,18 @@
-NEXUS v5.7.14 — correctif chat Cloudflare isolé
+NEXUS v5.7.15 — partage de contexte facultatif avec Gemma 4
 
-Basée sur l'archive expérimentale v5.7.13 et conserve la clé de stockage nexus_data_v5.
-Le module conversationnel est isolé dans un script séparé du moteur local.
-Les messages saisis sont envoyés au Worker Cloudflare ; le journal NEXUS n'est pas transmis.
-Le contrôle de connexion affiche désormais les erreurs réseau/CORS/HTTP et dispose d'un délai de 10 s.
-Les requêtes IA disposent d'un délai de 45 s.
+Basée sur la version v5.7.14-chat-cloudflare-isole.
 
-Avant publication : faire une sauvegarde JSON. Remplacer les fichiers du dépôt GitHub Pages par ceux de cette archive.
+Nouveautés :
+- Contrôle de partage du contexte NEXUS désactivé par défaut.
+- Autorisation séparée par catégorie : profil, alimentation du jour, deux dernières pesées, hydratation et note du jour.
+- Seules les catégories cochées sont ajoutées au message envoyé à Cloudflare Workers AI.
+- Aucun accès au téléphone, aux autres applications, aux fichiers, photos, contacts ou données hors NEXUS.
+- Indication dans l’interface lorsque le contexte est envoyé ou non.
+- Libellé du modèle mis à jour : GEMMA 4.
+
+Compatibilité et conservation :
+- La clé de stockage principale reste strictement `nexus_data_v5`.
+- Les données alimentaires, pesées, recettes, notes et préférences existantes ne sont pas effacées.
+- Nouveau cache Service Worker : `nexus-v5-7-15-context-sharing`.
+
+Avant publication : effectuer un export JSON de sauvegarde. Remplacer les fichiers du dépôt GitHub Pages par ceux de cette archive.
