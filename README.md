@@ -1,11 +1,19 @@
-# NEXUS v5.7.12 — Scan produit et ajout au journal
+# NEXUS v5.7.13 IA — version expérimentale hybride
 
-Après lecture d’un code-barres, le produit est présenté puis « Choisir ce produit » charge sa fiche dans le formulaire alimentaire. La quantité et le type de repas sont modifiables avant validation. Le bouton du formulaire devient explicitement « Ajouter au journal ». Les valeurs nutritionnelles par 100 g/ml sont recalculées automatiquement selon la quantité.
+Cette version reprend la base stable v5.7.12 et ajoute un chat conversationnel Cloudflare Workers AI. Le coach local, ses analyses et les données locales restent en place.
 
-Le lecteur caméra s’ouvre désormais dans une interface plein écran, avec aperçu vidéo couvrant l’écran, cadre de visée et fermeture/annulation. La caméra est arrêtée à la fermeture ou après lecture. La fonction dépend de la prise en charge de BarcodeDetector par le navigateur et de l’autorisation caméra.
+## Connexion IA
+- Worker : `https://nexus-ai.lady-jeanne-grey.workers.dev/`
+- Modèle annoncé par le Worker : Llama 3.1 8B Instruct.
+- Le chat transmet les messages au Worker via POST JSON `{ messages: [{ role, content }] }`.
+- Le chat vérifie le Worker avec GET à l'ouverture du coach.
+- Le résumé du journal est facultatif et décoché par défaut. Les messages et l'historique de conversation ne sont pas enregistrés dans le journal NEXUS ; la conversation reste en mémoire de la page.
 
-**Données personnelles :** la clé locale `nexus_data_v5` et les structures de données ne sont pas modifiées. Ne pas effacer les données du navigateur.
+## Mise à jour
+Remplacer les fichiers à la racine du dépôt GitHub Pages par ceux de cette archive puis valider le commit. Cette archive n'est pas déployée automatiquement.
 
-Mise à jour : remplacer les fichiers à la racine du dépôt GitHub Pages par ceux de cette archive puis valider le commit. Cette archive n’est pas déployée automatiquement. Cache Service Worker : `nexus-v5-7-11`.
+## Données
+La clé `nexus_data_v5` et les structures nutritionnelles de v5.7.12 ne sont pas modifiées. Ne pas effacer les données du navigateur. Faire une sauvegarde JSON avant toute mise à jour.
 
-Correctif scanner : le bouton de sélection est maintenant relié par addEventListener après rendu du résultat. Cela évite la rupture de l’attribut HTML onclick lorsque le nom du produit contient des guillemets ou apostrophes. Clé de stockage local conservée.
+## Limites
+Le navigateur doit être connecté à Internet pour le chat. Le Worker doit être actif, avec le binding Cloudflare Workers AI nommé `AI`. Le Worker autorise l'origine GitHub Pages `https://ladyjeannegrey-web.github.io`.
