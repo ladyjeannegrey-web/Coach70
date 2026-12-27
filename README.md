@@ -1,14 +1,13 @@
-NEXUS v5.7.16 — paramètres de confidentialité déplacés
+NEXUS v5.7.17 — correctif de transmission du contexte Gemma 4
 
-Basée sur NEXUS v5.7.15 (partage de contexte facultatif avec Gemma 4).
+Basée sur NEXUS v5.7.16.
 
-Évolutions :
-- Paramètres de confidentialité déplacés dans « Plus » > « Mon profil », au-dessus de la sauvegarde locale.
-- L’écran Coach IA est allégé : le panneau de confidentialité n’y encombre plus la conversation.
-- Version affichée corrigée en v5.7.16 dans l’en-tête et le pied de page.
-- Cache Service Worker renouvelé.
+Correctif : le contexte personnel NEXUS explicitement autorisé est ajouté au dernier message utilisateur dans le payload envoyé au Worker Cloudflare. Il n’est plus envoyé comme message `system`, car le Worker ne conserve pas ce rôle dans son flux vers Gemma 4.
 
-Le partage reste désactivé par défaut. Les catégories autorisées restent sélectionnables individuellement.
-La clé de stockage principale reste strictement `nexus_data_v5` : aucune donnée locale n’est supprimée ni migrée.
+Confidentialité :
+- Le partage reste désactivé par défaut.
+- Seules les catégories cochées sont ajoutées.
+- Aucun accès au téléphone ou aux données hors NEXUS.
+- Le contexte n’est joint qu’à la requête sortante ; l’historique local des messages reste inchangé.
 
-Avant publication : exporter une sauvegarde JSON, puis remplacer les fichiers du dépôt GitHub Pages par ceux de cette archive.
+Données : la clé localStorage `nexus_data_v5` est conservée. Aucun effacement ni migration destructive.
