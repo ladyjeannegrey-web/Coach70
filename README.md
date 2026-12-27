@@ -1,9 +1,9 @@
-# NEXUS v5.7.10 — Recherche alimentaire plus pertinente
+# NEXUS v5.7.11 — Scan produit et ajout au journal
 
-Cette version améliore la recherche Open Food Facts : normalisation des accents et de la ligature œ, tolérance au singulier/pluriel, classement par correspondance du nom et filtrage strict des résultats hors sujet. Une recherche « œuf » ne doit plus afficher de brioche, de madeleines ou de mayonnaise simplement remontées par le moteur communautaire. Si aucun résultat ne correspond, NEXUS l’indique clairement et propose le scan ou la saisie manuelle.
+Après lecture d’un code-barres, le produit est présenté puis « Choisir ce produit » charge sa fiche dans le formulaire alimentaire. La quantité et le type de repas sont modifiables avant validation. Le bouton du formulaire devient explicitement « Ajouter au journal ». Les valeurs nutritionnelles par 100 g/ml sont recalculées automatiquement selon la quantité.
 
-La recherche par code-barres, les recettes, le journal et les autres fonctions sont conservés. Le cache Service Worker est renouvelé (`nexus-v5-7-10`).
+Le lecteur caméra s’ouvre désormais dans une interface plein écran, avec aperçu vidéo couvrant l’écran, cadre de visée et fermeture/annulation. La caméra est arrêtée à la fermeture ou après lecture. La fonction dépend de la prise en charge de BarcodeDetector par le navigateur et de l’autorisation caméra.
 
-**Données personnelles :** la clé locale `nexus_data_v5` et les structures de données ne sont pas modifiées. Ne pas effacer les données du navigateur et ne pas désinstaller l’application.
+**Données personnelles :** la clé locale `nexus_data_v5` et les structures de données ne sont pas modifiées. Ne pas effacer les données du navigateur.
 
-Mise à jour : remplacer les fichiers de la racine du dépôt GitHub Pages par ceux de cette archive, puis valider le commit. Cette archive n’est pas déployée automatiquement sur GitHub Pages.
+Mise à jour : remplacer les fichiers à la racine du dépôt GitHub Pages par ceux de cette archive puis valider le commit. Cette archive n’est pas déployée automatiquement. Cache Service Worker : `nexus-v5-7-11`.
