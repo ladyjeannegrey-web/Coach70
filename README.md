@@ -1,8 +1,9 @@
-NEXUS v5.7.14 — correctif connexion Cloudflare
+NEXUS v5.7.14 — correctif chat Cloudflare isolé
 
-- Corrige le code du chat qui était resté sous forme de séquence échappée et donc commenté par JavaScript.
-- Réactive les événements Envoyer et Nouvelle conversation avec addEventListener.
-- Ajoute un délai maximal de 10 s au test de connexion et 45 s à l’envoi, avec message d’erreur explicite.
-- Conserve le coach local, les données et la clé nexus_data_v5.
+Basée sur l'archive expérimentale v5.7.13 et conserve la clé de stockage nexus_data_v5.
+Le module conversationnel est isolé dans un script séparé du moteur local.
+Les messages saisis sont envoyés au Worker Cloudflare ; le journal NEXUS n'est pas transmis.
+Le contrôle de connexion affiche désormais les erreurs réseau/CORS/HTTP et dispose d'un délai de 10 s.
+Les requêtes IA disposent d'un délai de 45 s.
 
-Installation : sauvegarde JSON puis remplace les fichiers du dépôt GitHub Pages par ceux de cette archive.
+Avant publication : faire une sauvegarde JSON. Remplacer les fichiers du dépôt GitHub Pages par ceux de cette archive.
