@@ -1,18 +1,14 @@
-NEXUS v5.7.15 — partage de contexte facultatif avec Gemma 4
+NEXUS v5.7.16 — paramètres de confidentialité déplacés
 
-Basée sur la version v5.7.14-chat-cloudflare-isole.
+Basée sur NEXUS v5.7.15 (partage de contexte facultatif avec Gemma 4).
 
-Nouveautés :
-- Contrôle de partage du contexte NEXUS désactivé par défaut.
-- Autorisation séparée par catégorie : profil, alimentation du jour, deux dernières pesées, hydratation et note du jour.
-- Seules les catégories cochées sont ajoutées au message envoyé à Cloudflare Workers AI.
-- Aucun accès au téléphone, aux autres applications, aux fichiers, photos, contacts ou données hors NEXUS.
-- Indication dans l’interface lorsque le contexte est envoyé ou non.
-- Libellé du modèle mis à jour : GEMMA 4.
+Évolutions :
+- Paramètres de confidentialité déplacés dans « Plus » > « Mon profil », au-dessus de la sauvegarde locale.
+- L’écran Coach IA est allégé : le panneau de confidentialité n’y encombre plus la conversation.
+- Version affichée corrigée en v5.7.16 dans l’en-tête et le pied de page.
+- Cache Service Worker renouvelé.
 
-Compatibilité et conservation :
-- La clé de stockage principale reste strictement `nexus_data_v5`.
-- Les données alimentaires, pesées, recettes, notes et préférences existantes ne sont pas effacées.
-- Nouveau cache Service Worker : `nexus-v5-7-15-context-sharing`.
+Le partage reste désactivé par défaut. Les catégories autorisées restent sélectionnables individuellement.
+La clé de stockage principale reste strictement `nexus_data_v5` : aucune donnée locale n’est supprimée ni migrée.
 
-Avant publication : effectuer un export JSON de sauvegarde. Remplacer les fichiers du dépôt GitHub Pages par ceux de cette archive.
+Avant publication : exporter une sauvegarde JSON, puis remplacer les fichiers du dépôt GitHub Pages par ceux de cette archive.
