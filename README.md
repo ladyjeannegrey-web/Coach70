@@ -1,14 +1,13 @@
-NEXUS v5.7.18 — rendu Markdown des réponses Gemma 4
+NEXUS v5.7.20 — Mémoire quotidienne du chat IA
 
-Basée sur NEXUS v5.7.17.
+- La conversation Gemma 4 est sauvegardée localement sur l’appareil.
+- Elle est restaurée à la réouverture de NEXUS le même jour.
+- Elle est réinitialisée automatiquement lorsque la date locale change.
+- Le bouton « Nouvelle conversation » efface l’historique quotidien sauvegardé.
+- Jusqu’à 20 messages récents sont transmis au modèle, conservation locale jusqu’à 40 messages.
 
-Nouveautés :
-- Rendu lisible des titres Markdown, paragraphes, listes numérotées et à puces, gras, italique, barré et code en ligne dans les réponses de Gemma 4.
-- Les messages de l’utilisatrice restent affichés en texte brut.
-- Le rendu échappe le HTML avant de générer les éléments de mise en forme afin de ne pas exécuter de balisage fourni par le modèle.
-
-Conservé :
-- Partage facultatif du contexte NEXUS et catégories autorisées.
-- Envoi du contexte dans le dernier message utilisateur au Worker Cloudflare.
-- Stockage local `nexus_data_v5` inchangé.
-- Aucun accès aux données du téléphone hors NEXUS.
+Confidentialité :
+- Historique stocké dans localStorage sous nexus_ai_daily_chat_v1.
+- Les données du coach restent sous nexus_data_v5, inchangées.
+- Les messages sont envoyés à Cloudflare lors des requêtes, selon le fonctionnement du chat.
+- Aucun historique n’est envoyé automatiquement en arrière-plan.
