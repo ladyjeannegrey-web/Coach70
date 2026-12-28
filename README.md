@@ -1,8 +1,10 @@
-NEXUS v5.7.21 — Contexte conversationnel discret
+NEXUS v5.7.22 — Limitation du contexte et correction des doublons
 
-- Le contexte autorisé est ajouté une seule fois au début de l'historique transmis à Gemma 4, et non à la question la plus récente.
-- Instructions explicites : ne pas répéter le bilan quotidien spontanément ; répondre naturellement et ne citer les données que si elles sont pertinentes ou demandées.
-- Le contexte est toujours inclus uniquement lorsque le partage est activé et selon les catégories cochées.
-- La mémoire quotidienne reste locale et la clé nexus_data_v5 est conservée.
+- Envoi des 8 derniers messages seulement à Gemma 4, tout en conservant jusqu’à 40 messages localement.
+- Contexte NEXUS autorisé limité à 4 500 caractères par requête.
+- Le contexte reste fourni en début de fenêtre de conversation et doit être utilisé uniquement lorsqu’il est pertinent.
+- En cas d’échec, le message utilisateur est retiré du fil, replacé dans la zone de saisie et n’est pas dupliqué lors d’une nouvelle tentative.
+- La clé de données du coach nexus_data_v5 est conservée.
+- La mémoire quotidienne nexus_ai_daily_chat_v1 est conservée.
 
-Déployer les fichiers de cette archive comme les versions précédentes. Faire une sauvegarde JSON par précaution.
+Faire un export JSON avant publication par précaution.
