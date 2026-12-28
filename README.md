@@ -1,13 +1,8 @@
-NEXUS v5.7.20 — Mémoire quotidienne du chat IA
+NEXUS v5.7.21 — Contexte conversationnel discret
 
-- La conversation Gemma 4 est sauvegardée localement sur l’appareil.
-- Elle est restaurée à la réouverture de NEXUS le même jour.
-- Elle est réinitialisée automatiquement lorsque la date locale change.
-- Le bouton « Nouvelle conversation » efface l’historique quotidien sauvegardé.
-- Jusqu’à 20 messages récents sont transmis au modèle, conservation locale jusqu’à 40 messages.
+- Le contexte autorisé est ajouté une seule fois au début de l'historique transmis à Gemma 4, et non à la question la plus récente.
+- Instructions explicites : ne pas répéter le bilan quotidien spontanément ; répondre naturellement et ne citer les données que si elles sont pertinentes ou demandées.
+- Le contexte est toujours inclus uniquement lorsque le partage est activé et selon les catégories cochées.
+- La mémoire quotidienne reste locale et la clé nexus_data_v5 est conservée.
 
-Confidentialité :
-- Historique stocké dans localStorage sous nexus_ai_daily_chat_v1.
-- Les données du coach restent sous nexus_data_v5, inchangées.
-- Les messages sont envoyés à Cloudflare lors des requêtes, selon le fonctionnement du chat.
-- Aucun historique n’est envoyé automatiquement en arrière-plan.
+Déployer les fichiers de cette archive comme les versions précédentes. Faire une sauvegarde JSON par précaution.
