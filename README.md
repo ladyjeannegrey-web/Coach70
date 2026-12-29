@@ -1,9 +1,15 @@
-NEXUS v5.7.27 — Analyse photo dédiée dans Repas
+# NEXUS v5.7.28 — Enregistrement direct de la photo repas
 
-Contenu : index.html, sw.js, manifest.webmanifest et icônes.
+## Modification
+La fiche d’analyse photo dans l’onglet Repas reste directement modifiable (nom, quantité, moment, calories, protéines, glucides, lipides). Le bouton enregistre maintenant cette fiche immédiatement dans le journal via la fonction native `addFood()`. Il n’y a plus de transfert vers un second formulaire ni de deuxième validation.
 
-Nouveauté : une section « Analyser un repas en photo » dans l’onglet Repas. Elle envoie la photo au Worker Gemma 4 uniquement après action volontaire, demande une fiche structurée, permet de modifier les valeurs, puis transfère les champs au formulaire alimentaire existant. L’ajout définitif nécessite toujours le clic « Ajouter au journal ».
+Le chat Gemma conserve son fonctionnement indépendant, y compris l’envoi libre de photos. Le Worker Cloudflare n’est pas modifié.
 
-Le chat Coach IA conserve sa fonction photo générale et son mode de lecture d’étiquette. Le Worker Cloudflare n’a pas besoin d’être modifié.
+## Données
+La clé `nexus_data_v5` et le schéma des entrées alimentaires existants sont conservés. Aucune migration ni suppression de données n’est effectuée.
 
-Stockage local : la clé nexus_data_v5 est conservée. Aucune donnée existante n’est effacée.
+## Publication
+Décompresse l’archive et remplace les fichiers du site GitHub Pages par ceux de cette version. Ne vide pas le stockage du navigateur et ne désinstalle pas la PWA. Recharge ensuite NEXUS.
+
+## Vérifications
+La syntaxe JavaScript et l’intégrité de l’archive ZIP sont vérifiées. Le parcours doit encore être testé sur l’installation réelle.
