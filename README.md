@@ -1,10 +1,22 @@
-NEXUS v5.7.22 — Limitation du contexte et correction des doublons
+NEXUS v5.7.23 — Animation de lancement et personnalité adaptative
 
-- Envoi des 8 derniers messages seulement à Gemma 4, tout en conservant jusqu’à 40 messages localement.
-- Contexte NEXUS autorisé limité à 4 500 caractères par requête.
-- Le contexte reste fourni en début de fenêtre de conversation et doit être utilisé uniquement lorsqu’il est pertinent.
-- En cas d’échec, le message utilisateur est retiré du fil, replacé dans la zone de saisie et n’est pas dupliqué lors d’une nouvelle tentative.
-- La clé de données du coach nexus_data_v5 est conservée.
-- La mémoire quotidienne nexus_ai_daily_chat_v1 est conservée.
+Nouveautés :
+- Animation de lancement NEXUS courte (environ 1,75 s), ADN stylisé, couleurs vert/cyan.
+- Respect de prefers-reduced-motion.
+- Personnalité Gemma 4 : amicale, humour fréquent selon le contexte, initiative équilibrée.
+- Instructions de personnalité transmises comme message système à chaque requête.
+- Adaptation progressive limitée aux retours explicites (ex. « plus court », « plus naturel », « moins d'humour »).
+- Préférences apprises stockées localement sous nexus_ai_personality_v1.
 
-Faire un export JSON avant publication par précaution.
+Confidentialité et conservation :
+- Les préférences de personnalité restent locales et sont incluses dans l'instruction envoyée à Cloudflare lors des requêtes.
+- La mémoire quotidienne reste sous nexus_ai_daily_chat_v1.
+- Les données du coach restent sous nexus_data_v5, clé inchangée.
+- Aucun accès au reste du téléphone.
+
+À vérifier après déploiement :
+- Animation au lancement.
+- Ton de Gemma sur plusieurs échanges.
+- Feedback explicite comme « réponds plus court » puis vérifier l'adaptation sur les messages suivants.
+
+Archive préparée à partir de NEXUS v5.7.22.

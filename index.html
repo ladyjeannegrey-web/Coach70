@@ -45,12 +45,34 @@ body{background:radial-gradient(ellipse at 82% -8%,#123b3b 0,transparent 36%),ra
 /* NEXUS first-run onboarding */
 .onboard{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(3,9,14,.96);backdrop-filter:blur(18px);overflow:auto}.onboard.show{display:flex}.onboard-panel{width:min(100%,520px);max-height:calc(100dvh - 36px);overflow:auto;background:linear-gradient(145deg,#10252a,#0b151e 70%);border:1px solid #286454;border-radius:24px;padding:22px;box-shadow:0 0 55px #24e6a51a}.onboard-logo{text-align:center;margin:0 auto 10px}.onboard-logo svg{width:128px;height:110px;overflow:visible}.food-icon,.dna-icon{transform-origin:64px 55px}.food-icon{animation:foodToDna 4.8s ease-in-out infinite}.dna-icon{opacity:0;animation:dnaReveal 4.8s ease-in-out infinite}.onboard-title{text-align:center;font-size:25px;letter-spacing:.18em;color:#49f0b0;font-weight:900}.onboard-sub{text-align:center;font-size:11px;letter-spacing:.16em;color:#83aaa4;margin-bottom:16px}.onboard-panel h2{margin:8px 0;color:#e8fff7}.onboard-panel p{margin-bottom:14px}.onboard-panel .grid2{gap:8px}.onboard-panel .btn{width:100%;margin-top:5px}.onboard-note{text-align:center;font-size:11px;color:#7f9b9b;margin-top:10px}@keyframes foodToDna{0%,12%{opacity:1;transform:scale(1) rotate(0)}38%,55%{opacity:0;transform:scale(.45) rotate(90deg)}100%{opacity:1;transform:scale(1) rotate(360deg)}}@keyframes dnaReveal{0%,25%{opacity:0;transform:scale(.45) rotate(-35deg)}42%,78%{opacity:1;transform:scale(1) rotate(0)}100%{opacity:0;transform:scale(.5) rotate(35deg)}}@media(prefers-reduced-motion:reduce){.food-icon,.dna-icon{animation:none}.food-icon{opacity:0}.dna-icon{opacity:1}}
 
-/* NEXUS Cloudflare AI chat — v5.7.22 */
+/* NEXUS Cloudflare AI chat — v5.7.23 */
 .ai-chat{margin-top:14px;border:1px solid #285a52;background:linear-gradient(145deg,#0b171b,#101f25);border-radius:18px;padding:14px}.ai-chat-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.ai-chat-log{height:300px;overflow:auto;padding:10px;margin:12px 0;background:#071014;border:1px solid #203941;border-radius:12px}.ai-msg{max-width:92%;padding:10px 12px;border-radius:12px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.5}.ai-msg.user{margin-left:auto;background:#123d35;border:1px solid #27765e;color:#e5fff5}.ai-msg.assistant{background:#15262d;border:1px solid #29444c;color:#e6f4f2}.ai-msg.system{background:#282419;border:1px solid #65552d;color:#f5e8bd}.ai-chat textarea{width:100%;min-height:76px}.ai-chat-options{display:flex;align-items:center;gap:8px;font-size:12px;color:#a8c4bf;margin:8px 0}.ai-chat-options input{width:auto}.ai-chat-actions{display:flex;gap:8px;flex-wrap:wrap}.ai-chat-status{font-size:11px;color:#8fb4ac;margin-top:8px;min-height:18px}
+
+/* NEXUS v5.7.23 — launch animation */
+#nexusSplash{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at center,#10282b 0%,#071116 62%,#04090d 100%);opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
+#nexusSplash.done{opacity:0;visibility:hidden;pointer-events:none}
+#nexusSplash .splash-mark{width:92px;height:92px;border:1px solid rgba(57,230,178,.65);border-radius:50%;display:grid;place-items:center;box-shadow:0 0 28px rgba(57,230,178,.16),inset 0 0 24px rgba(57,230,178,.08);animation:nexusPulse 1.35s ease-in-out infinite}
+#nexusSplash .splash-mark svg{width:54px;height:54px;stroke:#48e6b5;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:nexusTurn 3s linear infinite}
+#nexusSplash strong{font-size:27px;letter-spacing:.22em;color:#75efc8}
+#nexusSplash small{font-size:9px;letter-spacing:.16em;color:#8ab9b1}
+#nexusSplash .splash-track{width:142px;height:3px;border-radius:4px;background:#183536;overflow:hidden;margin-top:8px}
+#nexusSplash .splash-track i{display:block;width:40%;height:100%;background:linear-gradient(90deg,#35dba5,#75efc8);animation:nexusLoad 1.45s ease-in-out forwards}
+@keyframes nexusPulse{50%{transform:scale(1.06);box-shadow:0 0 38px rgba(57,230,178,.3)}}
+@keyframes nexusTurn{to{transform:rotate(360deg)}}
+@keyframes nexusLoad{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
+@media(prefers-reduced-motion:reduce){#nexusSplash,#nexusSplash .splash-mark,#nexusSplash .splash-mark svg,#nexusSplash .splash-track i{animation:none;transition:none}}
+
 </style>
 </head>
-<body><div class="onboard" id="firstRunOverlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle"><div class="onboard-panel"><div class="onboard-logo"><svg viewBox="0 0 128 110" aria-hidden="true"><g class="food-icon" fill="none" stroke="#55f2bd" stroke-width="3"><ellipse cx="64" cy="55" rx="42" ry="25"/><ellipse cx="64" cy="55" rx="31" ry="16"/><path d="M38 52c8-13 18-13 26-2 7 9 17 10 26-2" stroke="#c6ff72" stroke-width="4" stroke-linecap="round"/><path d="M64 24v-8m-8 8h16" stroke-linecap="round"/></g><g class="dna-icon" fill="none" stroke-linecap="round" stroke-width="3"><path d="M42 13c55 25-11 59 44 84M86 13C31 38 97 72 42 97" stroke="#55f2bd"/><path d="M49 22h30M43 36h42M43 51h42M43 66h42M49 81h30" stroke="#c6ff72" opacity=".9"/></g></svg></div><div class="onboard-title">NEXUS</div><div class="onboard-sub">YOUR BODY · YOUR DATA · YOUR EVOLUTION</div><h2 id="welcomeTitle">Bienvenue dans ton espace</h2><p>Avant de commencer, crée ton profil. Ces informations restent sur cet appareil et servent à personnaliser tes estimations.</p><form id="firstRunForm" onsubmit="completeFirstRun(event)"><label>Prénom ou pseudo</label><input id="firstName" maxlength="40" placeholder="Comment t’appelles-tu ?" required><div class="grid2"><div><label>Sexe pour les estimations</label><select id="firstSex"><option value="female">Femme</option><option value="male">Homme</option><option value="other">Autre / ne pas préciser</option></select></div><div><label>Âge</label><input id="firstAge" type="number" min="15" max="100" placeholder="Âge" required></div></div><div class="grid2"><div><label>Taille (cm)</label><input id="firstHeight" type="number" min="120" max="230" placeholder="Taille" required></div><div><label>Poids actuel (kg)</label><input id="firstWeight" type="number" min="30" max="300" step="0.1" placeholder="Poids" required></div></div><div class="grid2"><div><label>Objectif</label><select id="firstObjective"><option value="loss">Perte de poids</option><option value="maintain">Maintien</option><option value="gain">Prise de poids</option></select></div><div><label>Poids objectif (kg)</label><input id="firstGoal" type="number" min="30" max="300" step="0.1" placeholder="Facultatif"></div></div><label>Activité habituelle</label><select id="firstActivity"><option value="1.2">Sédentaire</option><option value="1.375">Légèrement active</option><option value="1.55">Modérément active</option><option value="1.725">Très active</option></select><button class="btn" type="submit">Créer mon profil et commencer</button></form><div class="onboard-note">Configuration demandée une seule fois · Données locales et privées</div></div></div><div class="app">
-<div class="top"><div><div class="brand">◉ NEXUS <span class="pill">BIOHACKING OS · v5.7.22</span></div><div class="micro">PERSONAL PERFORMANCE SYSTEM</div></div><div class="date" id="todayLabel"></div></div>
+<body>
+
+<div id="nexusSplash" role="status" aria-label="NEXUS démarre">
+  <div class="splash-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M18 7c28 10 0 40 28 50M46 7C18 17 46 47 18 57M23 15h18M19 25h26M19 39h26M23 49h18"/></svg></div>
+  <strong>NEXUS</strong><small>YOUR BODY. YOUR DATA. YOUR EVOLUTION.</small>
+  <div class="splash-track"><i></i></div>
+</div>
+<div class="onboard" id="firstRunOverlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle"><div class="onboard-panel"><div class="onboard-logo"><svg viewBox="0 0 128 110" aria-hidden="true"><g class="food-icon" fill="none" stroke="#55f2bd" stroke-width="3"><ellipse cx="64" cy="55" rx="42" ry="25"/><ellipse cx="64" cy="55" rx="31" ry="16"/><path d="M38 52c8-13 18-13 26-2 7 9 17 10 26-2" stroke="#c6ff72" stroke-width="4" stroke-linecap="round"/><path d="M64 24v-8m-8 8h16" stroke-linecap="round"/></g><g class="dna-icon" fill="none" stroke-linecap="round" stroke-width="3"><path d="M42 13c55 25-11 59 44 84M86 13C31 38 97 72 42 97" stroke="#55f2bd"/><path d="M49 22h30M43 36h42M43 51h42M43 66h42M49 81h30" stroke="#c6ff72" opacity=".9"/></g></svg></div><div class="onboard-title">NEXUS</div><div class="onboard-sub">YOUR BODY · YOUR DATA · YOUR EVOLUTION</div><h2 id="welcomeTitle">Bienvenue dans ton espace</h2><p>Avant de commencer, crée ton profil. Ces informations restent sur cet appareil et servent à personnaliser tes estimations.</p><form id="firstRunForm" onsubmit="completeFirstRun(event)"><label>Prénom ou pseudo</label><input id="firstName" maxlength="40" placeholder="Comment t’appelles-tu ?" required><div class="grid2"><div><label>Sexe pour les estimations</label><select id="firstSex"><option value="female">Femme</option><option value="male">Homme</option><option value="other">Autre / ne pas préciser</option></select></div><div><label>Âge</label><input id="firstAge" type="number" min="15" max="100" placeholder="Âge" required></div></div><div class="grid2"><div><label>Taille (cm)</label><input id="firstHeight" type="number" min="120" max="230" placeholder="Taille" required></div><div><label>Poids actuel (kg)</label><input id="firstWeight" type="number" min="30" max="300" step="0.1" placeholder="Poids" required></div></div><div class="grid2"><div><label>Objectif</label><select id="firstObjective"><option value="loss">Perte de poids</option><option value="maintain">Maintien</option><option value="gain">Prise de poids</option></select></div><div><label>Poids objectif (kg)</label><input id="firstGoal" type="number" min="30" max="300" step="0.1" placeholder="Facultatif"></div></div><label>Activité habituelle</label><select id="firstActivity"><option value="1.2">Sédentaire</option><option value="1.375">Légèrement active</option><option value="1.55">Modérément active</option><option value="1.725">Très active</option></select><button class="btn" type="submit">Créer mon profil et commencer</button></form><div class="onboard-note">Configuration demandée une seule fois · Données locales et privées</div></div></div><div class="app">
+<div class="top"><div><div class="brand">◉ NEXUS <span class="pill">BIOHACKING OS · v5.7.23</span></div><div class="micro">PERSONAL PERFORMANCE SYSTEM</div></div><div class="date" id="todayLabel"></div></div>
 
 <section id="home" class="view active">
 <div class="hero"><div class="signal">SYSTEM READY · LOCAL MODE</div><div class="eyebrow" style="margin-top:12px">Mission personnelle</div><h1>Optimise. Observe. Progresse.</h1><p>Ton espace personnel. Tes données. Ta progression.</p>
@@ -124,7 +146,7 @@ body{background:radial-gradient(ellipse at 82% -8%,#123b3b 0,transparent 36%),ra
 <div class="formcard" id="aiPrivacyPanel" style="margin:12px 0;border:1px solid rgba(95,255,190,.28)"><div class="tech-kicker">◈ PRIVACY CONTROL · CONTEXTE NEXUS</div><h3>Choisir ce que NEXUS peut partager</h3><p class="small">Par défaut, aucun contexte personnel n’est envoyé. Si tu actives le partage, seules les catégories cochées ci-dessous sont ajoutées à tes messages vers Cloudflare Workers AI. Gemma 4 n’accède jamais directement à ton stockage ni au reste de ton téléphone.</p><label style="display:flex;align-items:center;gap:10px;font-size:14px"><input id="aiContextEnabled" type="checkbox" style="width:auto;margin:5px 0"> Autoriser le partage du contexte NEXUS</label><div id="aiContextOptions" style="display:grid;gap:7px;margin:10px 0 0 22px;opacity:.5"><label class="small"><input id="aiContextProfile" type="checkbox" disabled style="width:auto"> Profil (âge, taille, objectif et paramètres renseignés)</label><label class="small"><input id="aiContextNutrition" type="checkbox" disabled style="width:auto"> Alimentation du jour (repas et valeurs enregistrées)</label><label class="small"><input id="aiContextWeight" type="checkbox" disabled style="width:auto"> Suivi du poids (deux dernières pesées)</label><label class="small"><input id="aiContextWater" type="checkbox" disabled style="width:auto"> Hydratation du jour</label><label class="small"><input id="aiContextNotes" type="checkbox" disabled style="width:auto"> Note personnelle du jour</label></div><div class="small" id="aiPrivacyStatus" role="status" aria-live="polite" style="margin-top:9px">Conversation sans données personnelles.</div></div>
 <div class="formcard"><h2>Données et sauvegarde locale</h2><p>Tes données restent dans le stockage local de ce navigateur. Pas de compte ni de synchronisation cloud. Exporte régulièrement une sauvegarde JSON.</p>
 <div class="btnrow"><button class="btn secondary" onclick="exportData()">Exporter mes données</button><button class="btn danger" onclick="clearData()">Tout effacer</button></div><label>Importer une sauvegarde</label><input id="importFile" type="file" accept="application/json" onchange="importData(event)"></div>
-<div class="footer">NEXUS · BIOHACKING OS · v5.7.22 · HYBRID</div></section>
+<div class="footer">NEXUS · BIOHACKING OS · v5.7.23 · HYBRID</div></section>
 </div>
 
 <nav class="tabs">
@@ -343,7 +365,7 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
 
 </script>
 <script>
-/* NEXUS v5.7.22 — contexte conversationnel discret */
+/* NEXUS v5.7.23 — contexte conversationnel discret */
 (() => {
   'use strict';
   const ENDPOINT = 'https://nexus-ai.lady-jeanne-grey.workers.dev/';
@@ -357,6 +379,47 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
 
   let messages = [];
   let busy = false;
+  const PERSONALITY_KEY = 'nexus_ai_personality_v1';
+  const defaultPersonality = { humour:'frequent', relationship:'amicale', initiative:'equilibree', adaptation:'progressive', learned:[], updatedAt:null };
+  function loadPersonality() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(PERSONALITY_KEY) || 'null');
+      return {...defaultPersonality, ...(saved && typeof saved === 'object' ? saved : {})};
+    } catch { return {...defaultPersonality}; }
+  }
+  let personality = loadPersonality();
+  function savePersonality() {
+    try { localStorage.setItem(PERSONALITY_KEY, JSON.stringify(personality)); } catch {}
+  }
+  function adaptPersonalityFromFeedback(text) {
+    if (personality.adaptation !== 'progressive') return;
+    const t = String(text).toLocaleLowerCase('fr');
+    const rules = [
+      [/\b(plus court|fais court|sois concise|moins long)\b/, 'Préférence observée : réponses plus courtes et directes.'],
+      [/\b(plus détaill|davantage de détails|explique davantage)\b/, 'Préférence observée : explications plus détaillées lorsque le sujet le mérite.'],
+      [/\b(plus naturel|moins robot|plus fluide|conversationnel)\b/, 'Préférence observée : ton naturel et conversationnel, éviter les formulations robotiques.'],
+      [/\b(plus sérieux|sans blague|pas d'humour)\b/, 'Préférence observée : réduire l’humour dans le contexte actuel.'],
+      [/\b(plus drôle|plus d'humour|tu peux plaisanter)\b/, 'Préférence observée : humour et répartie appréciés lorsque le contexte s’y prête.']
+    ];
+    for (const [pattern, note] of rules) {
+      if (pattern.test(t)) {
+        personality.learned = [...personality.learned.filter(x => x !== note), note].slice(-8);
+        personality.updatedAt = new Date().toISOString();
+        savePersonality();
+      }
+    }
+  }
+  function buildPersonalityInstruction() {
+    const learned = personality.learned.length ? '\nPréférences progressivement apprises à partir de retours explicites :\n- ' + personality.learned.join('\n- ') : '';
+    return `Tu es NEXUS, une assistante experte-coach, amicale, spontanée et accessible.
+Ton style : relation amicale et décontractée, humour fréquent et répartie quand le contexte s’y prête, sans forcer les blagues. Reste chaleureuse, naturelle et respectueuse.
+Prends une initiative équilibrée : propose une piste utile quand elle apporte vraiment quelque chose, mais ne transforme pas chaque réponse en plan d’action.
+Adapte progressivement ton style aux retours explicites de l’utilisatrice. Ne prétends pas apprendre ou mémoriser des traits que l’utilisatrice n’a pas exprimés.
+Reste rigoureuse sur les faits, la santé et la science. Ne fabrique jamais de sources, de recherches ou de chiffres. Si une recherche Internet n’a pas réellement été effectuée par un outil disponible, dis-le clairement.
+En conversation, réponds d’abord à la question actuelle. Ne récite pas spontanément les bilans, les données personnelles ou les listes déjà partagées. Réutilise l’historique seulement lorsqu’il aide à répondre. Évite les répétitions et les longues introductions.
+${learned}`;
+  }
+
   const DAILY_CHAT_KEY = 'nexus_ai_daily_chat_v1';
   const localDay = () => { const d = new Date(); return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-'); };
   function persistDailyChat() {
@@ -532,6 +595,7 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
     send.textContent = 'NEXUS réfléchit…';
     input.value = '';
     const userBubble = show('user', text);
+    adaptPersonalityFromFeedback(text);
     messages.push({ role: 'user', content: text });
     if (messages.length > 40) messages = messages.slice(-40);
     persistDailyChat();
@@ -540,7 +604,7 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
     try {
       const nexusContext = buildNexusContext();
       // Keep the request small: only the latest 8 turns are needed for continuity.
-      const outboundMessages = messages.slice(-8).map(message => ({ ...message }));
+      const outboundMessages = [{ role: 'system', content: buildPersonalityInstruction() }, ...messages.slice(-8).map(message => ({ ...message }))];
       if (nexusContext) {
         const firstUserIndex = outboundMessages.findIndex(message => message.role === 'user');
         if (firstUserIndex >= 0) {
@@ -602,6 +666,8 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
   });
 
   restoreDailyChat();
+  const splash = $('nexusSplash');
+  if (splash) window.setTimeout(() => splash.classList.add('done'), 1750);
   healthCheck();
 })();
 </script>
