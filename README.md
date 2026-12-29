@@ -1,15 +1,19 @@
-# NEXUS v5.7.28 — Enregistrement direct de la photo repas
+# NEXUS v5.7.29 — Memory M1
 
-## Modification
-La fiche d’analyse photo dans l’onglet Repas reste directement modifiable (nom, quantité, moment, calories, protéines, glucides, lipides). Le bouton enregistre maintenant cette fiche immédiatement dans le journal via la fonction native `addFood()`. Il n’y a plus de transfert vers un second formulaire ni de deuxième validation.
+## Nouveautés
+- Ajout d'un module NEXUS Memory local basé sur IndexedDB.
+- Détection automatique limitée aux formulations explicites non sensibles : préférences, communication, projets et objectifs non sensibles.
+- Exclusion stricte des messages contenant des éléments de santé, poids, données médicales, identité, coordonnées, finances, religion ou politique.
+- Injection facultative des souvenirs pertinents dans le dernier message utilisateur envoyé à Gemma 4.
+- Panneau de gestion : activation/désactivation, consultation, suppression individuelle, effacement et export JSON.
+- Aucun changement du Worker Cloudflare.
 
-Le chat Gemma conserve son fonctionnement indépendant, y compris l’envoi libre de photos. Le Worker Cloudflare n’est pas modifié.
+## Sécurité et limites de M1
+- Les souvenirs sont stockés sur cet appareil dans IndexedDB, séparément de `nexus_data_v5`.
+- L'historique du journal alimentaire et les données de profil ne sont pas copiés dans la mémoire.
+- La détection est locale et basée sur des formulations explicites ; elle ne constitue pas encore une extraction sémantique complète par IA.
+- La mémoire envoyée à Gemma est transmise à Cloudflare avec le message, uniquement si « Utiliser ces souvenirs dans mes conversations » est activé.
+- L'export mémoire est distinct de la sauvegarde générale actuelle.
 
-## Données
-La clé `nexus_data_v5` et le schéma des entrées alimentaires existants sont conservés. Aucune migration ni suppression de données n’est effectuée.
-
-## Publication
-Décompresse l’archive et remplace les fichiers du site GitHub Pages par ceux de cette version. Ne vide pas le stockage du navigateur et ne désinstalle pas la PWA. Recharge ensuite NEXUS.
-
-## Vérifications
-La syntaxe JavaScript et l’intégrité de l’archive ZIP sont vérifiées. Le parcours doit encore être testé sur l’installation réelle.
+## Installation
+Remplacer les fichiers du site GitHub Pages par le contenu de cette archive. Ne pas effacer le stockage du navigateur. Le Worker Cloudflare n'a pas à être modifié.
