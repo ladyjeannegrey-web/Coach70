@@ -1,19 +1,19 @@
-# NEXUS v5.7.29 — Memory M1
+# NEXUS v5.7.30 — Memory M1.1
 
 ## Nouveautés
-- Ajout d'un module NEXUS Memory local basé sur IndexedDB.
-- Détection automatique limitée aux formulations explicites non sensibles : préférences, communication, projets et objectifs non sensibles.
-- Exclusion stricte des messages contenant des éléments de santé, poids, données médicales, identité, coordonnées, finances, religion ou politique.
-- Injection facultative des souvenirs pertinents dans le dernier message utilisateur envoyé à Gemma 4.
-- Panneau de gestion : activation/désactivation, consultation, suppression individuelle, effacement et export JSON.
-- Aucun changement du Worker Cloudflare.
+- Ajout d'une autorisation séparée pour mémoriser automatiquement les objectifs corporels déclarés (par exemple objectif de poids ou prise de muscle).
+- Les objectifs corporels sont enregistrés dans la catégorie `body_goal`, séparément des souvenirs ordinaires.
+- Le réglage est désactivé par défaut pour les nouvelles installations : l'utilisateur doit l'activer explicitement dans Plus → Mon profil → Mémoire persistante.
+- Les diagnostics, maladies, symptômes, traitements, médicaments, allergies et autres informations médicales restent exclus de l'extraction automatique.
+- Les souvenirs restent locaux dans IndexedDB et ne sont transmis à Gemma que si le partage de mémoire est activé.
+- Aucun changement du Worker Cloudflare et aucune modification de `nexus_data_v5`.
 
-## Sécurité et limites de M1
-- Les souvenirs sont stockés sur cet appareil dans IndexedDB, séparément de `nexus_data_v5`.
-- L'historique du journal alimentaire et les données de profil ne sont pas copiés dans la mémoire.
-- La détection est locale et basée sur des formulations explicites ; elle ne constitue pas encore une extraction sémantique complète par IA.
-- La mémoire envoyée à Gemma est transmise à Cloudflare avec le message, uniquement si « Utiliser ces souvenirs dans mes conversations » est activé.
-- L'export mémoire est distinct de la sauvegarde générale actuelle.
+## Test conseillé
+1. Dans Plus → Mon profil → Mémoire persistante, activer « Mémoriser automatiquement mes objectifs corporels ».
+2. Dans le chat, écrire : « Mon but est d'atteindre 70 kg et de prendre du muscle. »
+3. Vérifier qu'un souvenir « Objectif corporel » apparaît.
+4. Fermer puis rouvrir NEXUS et vérifier que le souvenir est toujours présent.
+5. Vérifier qu'une phrase décrivant un diagnostic ou un traitement n'est pas mémorisée automatiquement.
 
 ## Installation
-Remplacer les fichiers du site GitHub Pages par le contenu de cette archive. Ne pas effacer le stockage du navigateur. Le Worker Cloudflare n'a pas à être modifié.
+Remplacer les fichiers de l'application par le contenu de l'archive sur GitHub Pages. Ne pas effacer le stockage du navigateur. Le Worker Cloudflare n'a pas à être modifié.

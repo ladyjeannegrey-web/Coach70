@@ -72,7 +72,7 @@ body{background:radial-gradient(ellipse at 82% -8%,#123b3b 0,transparent 36%),ra
   <div class="splash-track"><i></i></div>
 </div>
 <div class="onboard" id="firstRunOverlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle"><div class="onboard-panel"><div class="onboard-logo"><svg viewBox="0 0 128 110" aria-hidden="true"><g class="food-icon" fill="none" stroke="#55f2bd" stroke-width="3"><ellipse cx="64" cy="55" rx="42" ry="25"/><ellipse cx="64" cy="55" rx="31" ry="16"/><path d="M38 52c8-13 18-13 26-2 7 9 17 10 26-2" stroke="#c6ff72" stroke-width="4" stroke-linecap="round"/><path d="M64 24v-8m-8 8h16" stroke-linecap="round"/></g><g class="dna-icon" fill="none" stroke-linecap="round" stroke-width="3"><path d="M42 13c55 25-11 59 44 84M86 13C31 38 97 72 42 97" stroke="#55f2bd"/><path d="M49 22h30M43 36h42M43 51h42M43 66h42M49 81h30" stroke="#c6ff72" opacity=".9"/></g></svg></div><div class="onboard-title">NEXUS</div><div class="onboard-sub">YOUR BODY · YOUR DATA · YOUR EVOLUTION</div><h2 id="welcomeTitle">Bienvenue dans ton espace</h2><p>Avant de commencer, crée ton profil. Ces informations restent sur cet appareil et servent à personnaliser tes estimations.</p><form id="firstRunForm" onsubmit="completeFirstRun(event)"><label>Prénom ou pseudo</label><input id="firstName" maxlength="40" placeholder="Comment t’appelles-tu ?" required><div class="grid2"><div><label>Sexe pour les estimations</label><select id="firstSex"><option value="female">Femme</option><option value="male">Homme</option><option value="other">Autre / ne pas préciser</option></select></div><div><label>Âge</label><input id="firstAge" type="number" min="15" max="100" placeholder="Âge" required></div></div><div class="grid2"><div><label>Taille (cm)</label><input id="firstHeight" type="number" min="120" max="230" placeholder="Taille" required></div><div><label>Poids actuel (kg)</label><input id="firstWeight" type="number" min="30" max="300" step="0.1" placeholder="Poids" required></div></div><div class="grid2"><div><label>Objectif</label><select id="firstObjective"><option value="loss">Perte de poids</option><option value="maintain">Maintien</option><option value="gain">Prise de poids</option></select></div><div><label>Poids objectif (kg)</label><input id="firstGoal" type="number" min="30" max="300" step="0.1" placeholder="Facultatif"></div></div><label>Activité habituelle</label><select id="firstActivity"><option value="1.2">Sédentaire</option><option value="1.375">Légèrement active</option><option value="1.55">Modérément active</option><option value="1.725">Très active</option></select><button class="btn" type="submit">Créer mon profil et commencer</button></form><div class="onboard-note">Configuration demandée une seule fois · Données locales et privées</div></div></div><div class="app">
-<div class="top"><div><div class="brand">◉ NEXUS <span class="pill">BIOHACKING OS · v5.7.29</span></div><div class="micro">PERSONAL PERFORMANCE SYSTEM</div></div><div class="date" id="todayLabel"></div></div>
+<div class="top"><div><div class="brand">◉ NEXUS <span class="pill">BIOHACKING OS · v5.7.30</span></div><div class="micro">PERSONAL PERFORMANCE SYSTEM</div></div><div class="date" id="todayLabel"></div></div>
 
 <section id="home" class="view active">
 <div class="hero"><div class="signal">SYSTEM READY · LOCAL MODE</div><div class="eyebrow" style="margin-top:12px">Mission personnelle</div><h1>Optimise. Observe. Progresse.</h1><p>Ton espace personnel. Tes données. Ta progression.</p>
@@ -161,8 +161,9 @@ body{background:radial-gradient(ellipse at 82% -8%,#123b3b 0,transparent 36%),ra
 <div class="formcard" id="nexusMemoryPanel" style="margin:12px 0;border:1px solid rgba(95,255,190,.35)">
   <div class="tech-kicker">◈ NEXUS MEMORY · LOCAL INTELLIGENCE</div>
   <h2>Mémoire persistante</h2>
-  <p class="small">NEXUS repère automatiquement certaines préférences, habitudes de communication et informations de projets formulées clairement. En M1, les informations sensibles (santé, poids, données médicales, identité, coordonnées, finances, opinions politiques ou religion) sont exclues de la mémorisation automatique.</p>
+  <p class="small">NEXUS mémorise automatiquement les préférences, habitudes de communication et projets formulés clairement. Les objectifs corporels (par exemple un objectif de poids ou de renforcement musculaire) disposent d'une autorisation séparée. Les diagnostics, maladies, traitements, symptômes et autres informations médicales restent exclus de la mémorisation automatique.</p>
   <label style="display:flex;align-items:center;gap:10px;font-size:14px"><input id="nexusMemoryAuto" type="checkbox" style="width:auto;margin:5px 0"> Mémoriser automatiquement les informations non sensibles</label>
+  <label style="display:flex;align-items:center;gap:10px;font-size:14px"><input id="nexusMemoryBodyGoals" type="checkbox" style="width:auto;margin:5px 0"> Mémoriser automatiquement mes objectifs corporels (poids et activité physique)</label>
   <label style="display:flex;align-items:center;gap:10px;font-size:14px"><input id="nexusMemoryShare" type="checkbox" style="width:auto;margin:5px 0"> Utiliser ces souvenirs dans mes conversations avec Gemma 4</label>
   <div class="row" style="justify-content:space-between;margin:12px 0"><b>Souvenirs enregistrés</b><span class="pill" id="nexusMemoryCount">0</span></div>
   <div id="nexusMemoryList" class="small"><div class="empty">Aucun souvenir enregistré pour le moment.</div></div>
@@ -171,7 +172,7 @@ body{background:radial-gradient(ellipse at 82% -8%,#123b3b 0,transparent 36%),ra
 </div>
 <div class="formcard"><h2>Données et sauvegarde locale</h2><p>Tes données restent dans le stockage local de ce navigateur. Pas de compte ni de synchronisation cloud. Exporte régulièrement une sauvegarde JSON.</p>
 <div class="btnrow"><button class="btn secondary" onclick="exportData()">Exporter mes données</button><button class="btn danger" onclick="clearData()">Tout effacer</button></div><label>Importer une sauvegarde</label><input id="importFile" type="file" accept="application/json" onchange="importData(event)"></div>
-<div class="footer">NEXUS · BIOHACKING OS · v5.7.29 · MEMORY M1</div></section>
+<div class="footer">NEXUS · BIOHACKING OS · v5.7.30 · MEMORY M1.1</div></section>
 </div>
 
 <nav class="tabs">
@@ -893,19 +894,19 @@ Estime les aliments visibles, la quantité totale réellement consommée et les 
 
 
 <script>
-/* NEXUS v5.7.29 — NEXUS Memory M1: mémoire locale automatique, non sensible */
+/* NEXUS v5.7.30 — NEXUS Memory M1.1: objectifs corporels sur autorisation */
 (() => {
   'use strict';
   const DB_NAME='nexus_memory_db_v1', STORE='memories', SETTINGS_KEY='nexus_memory_settings_v1';
   const $=id=>document.getElementById(id);
-  const autoEl=$('nexusMemoryAuto'), shareEl=$('nexusMemoryShare'), listEl=$('nexusMemoryList'), countEl=$('nexusMemoryCount'), statusEl=$('nexusMemoryStatus');
+  const autoEl=$('nexusMemoryAuto'), bodyGoalsEl=$('nexusMemoryBodyGoals'), shareEl=$('nexusMemoryShare'), listEl=$('nexusMemoryList'), countEl=$('nexusMemoryCount'), statusEl=$('nexusMemoryStatus');
   if(!autoEl||!shareEl||!listEl||!countEl||!statusEl) return;
-  const defaults={autoSave:true,shareWithGemma:true};
+  const defaults={autoSave:true,bodyGoalsAutoSave:false,shareWithGemma:true};
   let settings={...defaults};
   try{settings={...defaults,...JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}')}}catch{}
-  autoEl.checked=!!settings.autoSave; shareEl.checked=!!settings.shareWithGemma;
-  function saveSettings(){settings={autoSave:autoEl.checked,shareWithGemma:shareEl.checked};try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));statusEl.textContent='Préférences de mémoire enregistrées sur cet appareil.';}catch{statusEl.textContent='Impossible d’enregistrer les préférences.';}}
-  autoEl.addEventListener('change',saveSettings); shareEl.addEventListener('change',saveSettings);
+  autoEl.checked=!!settings.autoSave; if(bodyGoalsEl)bodyGoalsEl.checked=!!settings.bodyGoalsAutoSave; shareEl.checked=!!settings.shareWithGemma;
+  function saveSettings(){settings={autoSave:autoEl.checked,bodyGoalsAutoSave:!!bodyGoalsEl?.checked,shareWithGemma:shareEl.checked};try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));statusEl.textContent='Préférences de mémoire enregistrées sur cet appareil.';}catch{statusEl.textContent='Impossible d’enregistrer les préférences.';}}
+  autoEl.addEventListener('change',saveSettings); bodyGoalsEl?.addEventListener('change',saveSettings); shareEl.addEventListener('change',saveSettings);
   let dbPromise;
   function db(){
     if(dbPromise)return dbPromise;
@@ -929,7 +930,19 @@ Estime les aliments visibles, la quantité totale réellement consommée et les 
   ];
   const normalize=s=>String(s).toLocaleLowerCase('fr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
   function candidateFrom(text){
-    const source=String(text||'').trim(); if(source.length<8||source.length>1200||sensitive.test(source))return null;
+    const source=String(text||'').trim(); if(source.length<8||source.length>1200)return null;
+    // Body goals are a separate, explicitly enabled category. Medical diagnoses,
+    // symptoms, treatments and conditions remain excluded even when this is enabled.
+    if(settings.bodyGoalsAutoSave){
+      const medical=/\b(?:diagnostic|maladie|pathologie|sympt[oô]me|m[eé]dicament|traitement|th[eé]rapie|grossesse|allergie|intol[eé]rance|d[eé]pression|anxi[eé]t[eé])\b/i;
+      const goalMatch=source.match(/\b(?:mon but|mon objectif|je souhaite|je veux)\s+(?:est\s+)?(.{4,180})/i);
+      if(goalMatch&&!medical.test(source)){
+        const goal=goalMatch[1].trim().replace(/[.!?\s]+$/,'');
+        const bodyIntent=/\b(?:atteindre|viser|descendre|arriver|prendre du muscle|gagner du muscle|me muscler|renforcer (?:mes|les) muscles|d[eé]velopper ma musculature|am[eé]liorer ma force)\b/i;
+        if(goal.length>=6&&goal.length<=180&&bodyIntent.test(goal))return {category:'body_goal',content:'Objectif corporel déclaré : '+goal,source:'objectif corporel explicitement formulé',confidence:0.9,importance:0.95};
+      }
+    }
+    if(sensitive.test(source))return null;
     for(const p of patterns){const m=source.match(p.re);if(!m)continue;let content=m[0].trim().replace(/[.!?\s]+$/,'');if(content.length<8||content.length>220||sensitive.test(content))return null;
       if(/\b(aujourd'hui|ce soir|demain|cette semaine|pour ce repas|cette fois|maintenant)\b/i.test(content))return null;
       return {category:p.category,content,source:'formulation explicite de l’utilisateur',confidence:0.82,importance:p.category==='project'?0.85:0.75};}
@@ -966,8 +979,8 @@ Estime les aliments visibles, la quantité totale réellement consommée et les 
   function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
   async function render(){
     try{const items=(await all()).sort((a,b)=>(b.updatedAt||'').localeCompare(a.updatedAt||''));countEl.textContent=String(items.length);
-      if(!items.length){listEl.innerHTML='<div class="empty">Aucun souvenir enregistré pour le moment. Les préférences et projets formulés clairement seront détectés automatiquement.</div>';return;}
-      listEl.innerHTML=items.map(x=>`<div class="memory-item" style="padding:9px 0;border-bottom:1px solid rgba(150,180,190,.16)"><div class="row" style="justify-content:space-between;gap:8px"><b>${esc(({preference:'Préférence',communication:'Communication',project:'Projet',goal:'Objectif'}[x.category]||'Souvenir'))}</b><button type="button" class="btn secondary" data-memory-delete="${esc(x.id)}" style="padding:5px 9px">Supprimer</button></div><div>${esc(x.content)}</div><div class="small">Mis à jour : ${new Date(x.updatedAt).toLocaleDateString('fr-BE')}</div></div>`).join('');
+      if(!items.length){listEl.innerHTML='<div class="empty">Aucun souvenir enregistré pour le moment. Les préférences, projets et objectifs autorisés seront détectés automatiquement.</div>';return;}
+      listEl.innerHTML=items.map(x=>`<div class="memory-item" style="padding:9px 0;border-bottom:1px solid rgba(150,180,190,.16)"><div class="row" style="justify-content:space-between;gap:8px"><b>${esc(({preference:'Préférence',communication:'Communication',project:'Projet',goal:'Objectif',body_goal:'Objectif corporel'}[x.category]||'Souvenir'))}</b><button type="button" class="btn secondary" data-memory-delete="${esc(x.id)}" style="padding:5px 9px">Supprimer</button></div><div>${esc(x.content)}</div><div class="small">Mis à jour : ${new Date(x.updatedAt).toLocaleDateString('fr-BE')}</div></div>`).join('');
       listEl.querySelectorAll('[data-memory-delete]').forEach(b=>b.addEventListener('click',async()=>{await remove(b.dataset.memoryDelete);await render();statusEl.textContent='Souvenir supprimé.';}));
     }catch(e){listEl.textContent='La mémoire locale n’est pas disponible : '+e.message;countEl.textContent='—';}
   }
