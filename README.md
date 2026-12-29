@@ -1,13 +1,13 @@
-# NEXUS v5.7.24 — Photo & scan d'étiquette
+# NEXUS v5.7.25 — Transfert nutritionnel Gemma → Journal
 
-Cette version ajoute :
-- Ajout volontaire d'une photo dans la conversation Gemma 4 (JPEG, PNG, WebP).
-- Compression locale avant envoi ; aperçu et retrait de la photo.
-- Mode « Lire une étiquette alimentaire » avec extraction structurée des valeurs pour 100 g/ml.
-- Écran de vérification avant toute sauvegarde.
-- Bibliothèque alimentaire locale persistante avec actions Utiliser / Supprimer.
+## Nouveauté
+Quand tu demandes explicitement à Gemma d’ajouter/enregistrer un aliment ou un repas dans le journal, NEXUS lui demande une fiche structurée. Si Gemma renvoie le bloc attendu, NEXUS affiche une fiche modifiable (nom, quantité, moment, calories, protéines, glucides, lipides). Le bouton « Préparer dans mon journal » préremplit le formulaire alimentaire existant ; tu dois encore vérifier puis valider l’ajout.
 
-Les photos sont envoyées à Cloudflare uniquement après appui sur « Envoyer ». Elles ne sont pas conservées dans le stockage NEXUS ni dans l'historique local du chat. Les données existantes restent sous la clé `nexus_data_v5`; la nouvelle bibliothèque est ajoutée dans le même objet sans écraser les autres champs.
+## Données
+Aucune migration ni suppression de données. La clé locale `nexus_data_v5` et le fonctionnement existant du journal sont conservés. Le Worker Cloudflare n’a pas besoin d’être modifié pour cette fonction.
 
-## Mise à jour
-Remplacer les fichiers de la PWA par ceux de cette archive et publier sur GitHub Pages. Ne pas effacer les données du navigateur. Le nouveau nom de cache du service worker déclenche le rafraîchissement des fichiers.
+## Publication
+Remplace les fichiers du site GitHub Pages par le contenu de cette archive. Ne supprime pas les données du navigateur et ne désinstalle pas la PWA. Après publication, recharge NEXUS.
+
+## Limites
+La fiche n’apparaît que si Gemma renvoie le marqueur JSON demandé. Les valeurs issues d’une photo de repas restent des estimations et doivent être vérifiées. L’ajout définitif nécessite une validation manuelle dans le journal.
