@@ -1,4 +1,4 @@
-# NEXUS v5.7.30 — Memory M1.1
+# NEXUS v5.7.31 — Memory M1.2
 
 ## Nouveautés
 - Ajout d'une autorisation séparée pour mémoriser automatiquement les objectifs corporels déclarés (par exemple objectif de poids ou prise de muscle).
