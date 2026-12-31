@@ -172,7 +172,7 @@ body{background:radial-gradient(ellipse at 82% -8%,#123b3b 0,transparent 36%),ra
 </div>
 <div class="formcard"><h2>Données et sauvegarde locale</h2><p>Tes données restent dans le stockage local de ce navigateur. Pas de compte ni de synchronisation cloud. Exporte régulièrement une sauvegarde JSON.</p>
 <div class="btnrow"><button class="btn secondary" onclick="exportData()">Exporter mes données</button><button class="btn danger" onclick="clearData()">Tout effacer</button></div><label>Importer une sauvegarde</label><input id="importFile" type="file" accept="application/json" onchange="importData(event)"></div>
-<div class="footer">NEXUS · BIOHACKING OS · v5.7.31 · MEMORY M1.2</div></section>
+<div class="footer">NEXUS · BIOHACKING OS · v5.7.32 · TEMPORAL INTELLIGENCE M1</div></section>
 </div>
 
 <nav class="tabs">
@@ -693,6 +693,19 @@ ${learned}`;
       const nexusContext = buildNexusContext();
       // Keep the request small: only the latest 8 turns are needed for continuity.
       const outboundMessages = [{ role: 'system', content: buildPersonalityInstruction() }, ...messages.slice(-8).map(message => ({ ...message }))];
+      // NEXUS Temporal Intelligence M1: transmit local date/time on every chat turn.
+      // This is appended to the latest user message because the Worker filters system-role messages.
+      const temporalNow = new Date();
+      const temporalZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'fuseau local du navigateur';
+      const temporalDate = new Intl.DateTimeFormat('fr-BE', { weekday:'long', year:'numeric', month:'long', day:'numeric' }).format(temporalNow);
+      const temporalTime = new Intl.DateTimeFormat('fr-BE', { hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false }).format(temporalNow);
+      const temporalHour = temporalNow.getHours();
+      const temporalPeriod = temporalHour < 5 ? 'nuit' : temporalHour < 12 ? 'matin' : temporalHour < 14 ? 'midi' : temporalHour < 18 ? 'après-midi' : temporalHour < 22 ? 'soir' : 'nuit';
+      const temporalContext = `
+
+CONTEXTE TEMPOREL NEXUS (heure réelle de l’appareil)\nDate locale : ${temporalDate}\nHeure locale : ${temporalTime}\nFuseau horaire : ${temporalZone}\nMoment de la journée : ${temporalPeriod}\nRÈGLES : adapte tes conseils à cette date et heure. Ne juge jamais les apports d’une journée comme insuffisants uniquement parce qu’ils sont incomplets tôt dans la journée. Tu peux signaler proactivement un manque plausible à un moment avancé (par exemple à 15 h), mais distingue toujours « rien n’est enregistré » de « l’utilisateur n’a rien mangé » : demande confirmation avant d’affirmer qu’il n’a pas mangé. Si les données nutritionnelles du jour ne sont pas explicitement incluses dans le contexte autorisé, ne prétends pas connaître les repas ni les macros. Propose des pistes concrètes, sans culpabiliser. Pour les horaires décalés ou le travail de nuit, ne suppose pas que minuit marque la fin de sa journée alimentaire : demande ou utilise le contexte de rythme réellement fourni. Ne déduis jamais un repas ou une consommation à partir de l’heure seule.`;
+      const temporalUserIndex = outboundMessages.map(m=>m.role).lastIndexOf('user');
+      if (temporalUserIndex >= 0) outboundMessages[temporalUserIndex].content += temporalContext;
       // Auto-save only explicit, non-sensitive memories locally; optionally share relevant memories with Gemma.
       if (window.NEXUS_MEMORY) await window.NEXUS_MEMORY.rememberFromUserText(text);
       const persistentMemory = window.NEXUS_MEMORY ? await window.NEXUS_MEMORY.contextFor(text) : '';
@@ -894,7 +907,7 @@ Estime les aliments visibles, la quantité totale réellement consommée et les 
 
 
 <script>
-/* NEXUS v5.7.31 — NEXUS Memory M1.2: détection et écriture fiabilisées */
+/* NEXUS v5.7.32 — Temporal Intelligence M1 + Memory M1.2: détection et écriture fiabilisées */
 (() => {
   'use strict';
   const DB_NAME='nexus_memory_db_v1', STORE='memories', SETTINGS_KEY='nexus_memory_settings_v1';
