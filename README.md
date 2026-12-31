@@ -18,3 +18,6 @@ Sauvegarder les données NEXUS, remplacer les fichiers du site GitHub Pages par 
 
 ## Test
 Envoyer à Gemma un message à différents moments de la journée et vérifier qu'elle adapte son analyse à l'heure locale sans confondre absence de saisie et absence de repas.
+
+
+v5.7.36 — Daily Pulse M1.1 : correction de l'ordre d'initialisation. Le rendu est déclenché après la déclaration de renderHomePulse, et le cache du service worker est renouvelé. Les données locales et la mémoire ne sont pas modifiées.
