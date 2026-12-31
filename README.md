@@ -1,4 +1,4 @@
-# NEXUS v5.7.33 — Daily Pulse M1 + Temporal Intelligence M1
+# NEXUS v5.7.34 — Daily Pulse M1 + Temporal Intelligence M1
 
 ## Nouveautés
 - Ajoute automatiquement la date locale, l’heure locale et le fuseau horaire au contexte de chaque message envoyé à Gemma 4.
